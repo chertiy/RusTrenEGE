@@ -782,8 +782,17 @@
         if (!res.ok) throw new Error("tasks.json не найден");
         const data = await res.json();
         if (Array.isArray(data.tasks) && data.tasks.length > 0) {
-          externalTasks = data.tasks;
-          console.log("Обновлено заданий из tasks.json:", externalTasks.length);
+          const seen = new Set(externalTasks.map(t => t.sentence || t.question));
+          let added = 0;
+          for (const task of data.tasks) {
+            const key = task.sentence || task.question;
+            if (!seen.has(key)) {
+              externalTasks.push(task);
+              seen.add(key);
+              added++;
+            }
+          }
+          console.log(`Добавлено новых: ${added}. Всего внешних: ${externalTasks.length}`);
         }
       } catch (err) {
         console.warn("Работаем от встроенной базы:", err.message);
@@ -888,7 +897,6 @@
     }
 
     function generateQuestion() {
-      // Если есть свежие задания из tasks.json - подмешиваем их в 50% случаев
       const extPool = externalTasks.filter(t => state.cat === "all" || t.category === state.cat);
       if (extPool.length > 0 && Math.random() < 0.5) {
         const chosen = shuffle(extPool)[0];
