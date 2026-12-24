@@ -945,17 +945,17 @@
       </div>
 
       <div class="setting-row">
-        <div class="setting-label"><span>Свои обои (ссылка или файл)</span></div>
+        <div class="setting-label"><span>Свои обои (ссылка или файл до 10 МБ)</span></div>
         <input class="input" id="wallUrlInput" placeholder="Вставь ссылку на картинку (https://...)" />
         <div class="row-flex">
           <button class="btn btn-secondary" id="applyWallUrlBtn">Применить ссылку</button>
           <label class="btn btn-secondary" style="display:inline-block;">
-            Загрузить фото
+            Загрузить фото (до 10 МБ)
             <input type="file" id="wallFileInput" accept="image/*" style="display:none;" />
           </label>
           <button class="btn btn-secondary" id="clearWallBtn">Сбросить обои</button>
         </div>
-        <div class="small-muted">Загруженные с устройства картинки хранятся только локально на этом устройстве. Пресеты, ссылки и стиль стекла синхронизируются с облаком.</div>
+        <div class="small-muted">Можно грузить PNG, JPG, WebP и GIF до 10 МБ. Файл хранится в браузере (IndexedDB) только на этом устройстве, а пресеты, ссылки и стиль стекла синхронизируются с облаком.</div>
       </div>
     </div>
   </div>
@@ -964,7 +964,7 @@
 
   <script type="module">
     // ================================================================
-    // ТВОЙ КОНФИГ FIREBASE (уже вставлен)
+    // ТВОЙ КОНФИГ FIREBASE
     // ================================================================
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBRVohzW8za60XYfb8VT5QzOHvxygU_Xb8",
@@ -1476,6 +1476,81 @@
       emailMode: "login"
     };
 
+    // ---------- ЛОКАЛЬНОЕ ХРАНИЛИЩЕ ОБОЕВ (INDEXEDDB ДО 10 МБ) ----------
+    const WALL_DB_NAME = "ege_wallpapers_db";
+    const WALL_STORE = "walls";
+    const MAX_WALL_BYTES = 10 * 1024 * 1024;
+    let wallDbPromise = null;
+    let activeWallObjectUrl = "";
+    let activeWallKey = "";
+    let wallLoadSeq = 0;
+
+    function getWallIdbKey() {
+      return fb.user ? "cloud_" + fb.user.uid : "local_" + meta.currentAccountId;
+    }
+
+    function openWallDB() {
+      if (wallDbPromise) return wallDbPromise;
+      wallDbPromise = new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("IndexedDB не поддерживается"));
+          return;
+        }
+        const req = indexedDB.open(WALL_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(WALL_STORE)) {
+            db.createObjectStore(WALL_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => {
+          wallDbPromise = null;
+          reject(req.error || new Error("Не удалось открыть IndexedDB"));
+        };
+      });
+      return wallDbPromise;
+    }
+
+    async function idbSetWall(key, blob) {
+      const db = await openWallDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(WALL_STORE, "readwrite");
+        tx.objectStore(WALL_STORE).put(blob, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error("Ошибка записи обоев"));
+        tx.onabort = () => reject(tx.error || new Error("Запись обоев прервана"));
+      });
+    }
+
+    async function idbGetWall(key) {
+      const db = await openWallDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(WALL_STORE, "readonly");
+        const req = tx.objectStore(WALL_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error || new Error("Ошибка чтения обоев"));
+      });
+    }
+
+    async function idbDeleteWall(key) {
+      const db = await openWallDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(WALL_STORE, "readwrite");
+        tx.objectStore(WALL_STORE).delete(key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error || new Error("Ошибка удаления обоев"));
+      });
+    }
+
+    function revokeActiveWallUrl() {
+      if (activeWallObjectUrl) {
+        URL.revokeObjectURL(activeWallObjectUrl);
+        activeWallObjectUrl = "";
+      }
+      activeWallKey = "";
+    }
+
     function getActiveStorageKey() {
       return fb.user ? "ege_cloud_cache_" + fb.user.uid : "ege_data_v2_" + meta.currentAccountId;
     }
@@ -1489,7 +1564,7 @@
 
     function prepareCloudPayload(data) {
       const cleanSettings = { ...data.settings, wallData: "" };
-      if (cleanSettings.wallType === "data") {
+      if (cleanSettings.wallType === "data" || cleanSettings.wallType === "idb") {
         cleanSettings.wallType = "preset";
       }
       return {
@@ -1530,7 +1605,7 @@
       try {
         localStorage.setItem(getActiveStorageKey(), JSON.stringify(userData));
       } catch {
-        showToast("Не удалось сохранить данные (возможно, слишком большие обои).");
+        showToast("Не удалось сохранить настройки локально.");
       }
       if (fb.user && !fb.applyingRemote) {
         scheduleCloudPush();
@@ -1554,15 +1629,45 @@
       document.documentElement.style.setProperty("--accent", s.accent || "#5b8cff");
 
       const wl = document.getElementById("wallpaperLayer");
-      if (s.wallType === "data" && s.wallData) {
+      const presetFallback = (WALL_PRESETS.find(x => x.id === s.wallPreset) || WALL_PRESETS[0]).bg;
+
+      if (s.wallType === "idb") {
+        const key = getWallIdbKey();
+        if (activeWallKey === key && activeWallObjectUrl) {
+          wl.style.background = `url("${activeWallObjectUrl}") center/cover no-repeat`;
+        } else {
+          const seq = ++wallLoadSeq;
+          wl.style.background = presetFallback;
+          idbGetWall(key).then(blob => {
+            if (seq !== wallLoadSeq) return;
+            if (userData.settings.wallType !== "idb" || getWallIdbKey() !== key) return;
+            if (!blob) {
+              revokeActiveWallUrl();
+              wl.style.background = presetFallback;
+              return;
+            }
+            const oldUrl = activeWallObjectUrl;
+            activeWallObjectUrl = URL.createObjectURL(blob);
+            activeWallKey = key;
+            wl.style.background = `url("${activeWallObjectUrl}") center/cover no-repeat`;
+            if (oldUrl) URL.revokeObjectURL(oldUrl);
+          }).catch(err => {
+            console.warn("IDB read error:", err);
+          });
+        }
+      } else if (s.wallType === "data" && s.wallData) {
+        wallLoadSeq++;
+        revokeActiveWallUrl();
         wl.style.background = `url("${s.wallData}") center/cover no-repeat`;
       } else if (s.wallType === "url" && s.wallUrl) {
+        wallLoadSeq++;
+        revokeActiveWallUrl();
         const cleanUrl = safeImageUrl(s.wallUrl);
-        if (cleanUrl) wl.style.background = `url("${cleanUrl}") center/cover no-repeat`;
-        else wl.style.background = WALL_PRESETS[0].bg;
+        wl.style.background = cleanUrl ? `url("${cleanUrl}") center/cover no-repeat` : WALL_PRESETS[0].bg;
       } else {
-        const p = WALL_PRESETS.find(x => x.id === s.wallPreset) || WALL_PRESETS[0];
-        wl.style.background = p.bg;
+        wallLoadSeq++;
+        revokeActiveWallUrl();
+        wl.style.background = presetFallback;
       }
 
       document.getElementById("glassToggle").checked = !!s.liquidGlass;
@@ -1647,8 +1752,10 @@
         btn.style.background = p.bg;
         btn.textContent = p.name;
         btn.onclick = () => {
+          idbDeleteWall(getWallIdbKey()).catch(() => {});
           userData.settings.wallType = "preset";
           userData.settings.wallPreset = p.id;
+          userData.settings.wallData = "";
           saveUserData();
           applySettings();
         };
@@ -1775,7 +1882,7 @@
       }
     }
 
-    async function attachCloudSync(user) {
+    async function attachCloudSync(user, prevWallKey) {
       detachSnapshot();
       const { doc, getDoc, onSnapshot } = fb.mods;
       const ref = doc(fb.db, "users", user.uid);
@@ -1792,15 +1899,25 @@
       try {
         const snap = await getDoc(ref);
         if (!snap.exists()) {
+          if (userData.settings.wallType === "idb" && prevWallKey !== getWallIdbKey()) {
+            try {
+              const prevBlob = await idbGetWall(prevWallKey);
+              if (prevBlob) await idbSetWall(getWallIdbKey(), prevBlob);
+            } catch {}
+          }
           await pushToCloud(false);
           showToast("Профиль создан, локальный прогресс перенесен в облако!");
         } else {
           const remote = normalizeUserData(snap.data());
+          const keepIdb = cached ? cached.settings.wallType === "idb" : false;
           const localWallData = userData.settings.wallData || "";
           const localWallIsData = userData.settings.wallType === "data" && localWallData;
           fb.applyingRemote = true;
           userData = remote;
-          if (localWallIsData && (!cached || cached.settings.wallType === "data")) {
+          if (keepIdb) {
+            userData.settings.wallType = "idb";
+            userData.settings.wallData = "";
+          } else if (localWallIsData && (!cached || cached.settings.wallType === "data")) {
             userData.settings.wallType = "data";
             userData.settings.wallData = localWallData;
           }
@@ -1823,11 +1940,14 @@
         if (!snap.exists() || snap.metadata.hasPendingWrites) return;
         const remote = normalizeUserData(snap.data());
         if (remote.updatedAt && remote.updatedAt <= (userData.updatedAt || 0)) return;
+        const prevType = userData.settings.wallType;
         const keepWallData = userData.settings.wallData || "";
-        const keepType = userData.settings.wallType;
         fb.applyingRemote = true;
         userData = remote;
-        if (keepType === "data" && keepWallData) {
+        if (prevType === "idb") {
+          userData.settings.wallType = "idb";
+          userData.settings.wallData = "";
+        } else if (prevType === "data" && keepWallData) {
           userData.settings.wallType = "data";
           userData.settings.wallData = keepWallData;
         }
@@ -1867,11 +1987,12 @@
         }
 
         authMod.onAuthStateChanged(fb.auth, async (user) => {
+          const prevWallKey = getWallIdbKey();
           fb.user = user || null;
           renderCloudUI();
           renderStats();
           if (user) {
-            await attachCloudSync(user);
+            await attachCloudSync(user, prevWallKey);
           } else {
             detachSnapshot();
             setSyncIndicator("", "(локально)");
@@ -2413,8 +2534,12 @@
         try {
           await fb.mods.deleteDoc(fb.mods.doc(fb.db, "users", uid));
         } catch {}
+        try {
+          await idbDeleteWall("cloud_" + uid);
+        } catch {}
         await fb.mods.deleteUser(fb.user);
         localStorage.removeItem("ege_cloud_cache_" + uid);
+        revokeActiveWallUrl();
         showToast("Аккаунт удален.");
       } catch (err) {
         showToast(mapAuthError(err));
@@ -2515,30 +2640,50 @@
       const url = document.getElementById("wallUrlInput").value.trim();
       if (!url) return;
       if (!safeImageUrl(url)) return showToast("Ссылка должна начинаться с http:// или https://");
+      idbDeleteWall(getWallIdbKey()).catch(() => {});
       userData.settings.wallType = "url";
       userData.settings.wallUrl = url;
+      userData.settings.wallData = "";
       saveUserData();
       applySettings();
       showToast("Обои применены!");
     };
-    document.getElementById("wallFileInput").onchange = e => {
+    document.getElementById("wallFileInput").onchange = async e => {
       const file = e.target.files && e.target.files[0];
+      e.target.value = "";
       if (!file) return;
-      if (file.size > 2.2 * 1024 * 1024) {
-        showToast("Файл больше 2 МБ, выбери картинку поменьше.");
+      const looksLikeImage = (file.type && file.type.startsWith("image/")) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(file.name || "");
+      if (!looksLikeImage) {
+        showToast("Выбери именно картинку (PNG, JPG, WebP, GIF).");
         return;
       }
-      const reader = new FileReader();
-      reader.onload = () => {
-        userData.settings.wallType = "data";
-        userData.settings.wallData = reader.result;
+      if (file.size > MAX_WALL_BYTES) {
+        showToast("Файл больше 10 МБ, выбери картинку поменьше.");
+        return;
+      }
+      const key = getWallIdbKey();
+      try {
+        await idbSetWall(key, file);
+        wallLoadSeq++;
+        const oldUrl = activeWallObjectUrl;
+        activeWallObjectUrl = URL.createObjectURL(file);
+        activeWallKey = key;
+        userData.settings.wallType = "idb";
+        userData.settings.wallData = "";
         saveUserData();
         applySettings();
-        showToast("Обои загружены!");
-      };
-      reader.readAsDataURL(file);
+        if (oldUrl) URL.revokeObjectURL(oldUrl);
+        const mb = (file.size / (1024 * 1024)).toFixed(1);
+        showToast(`Обои загружены (${mb} МБ)!`);
+      } catch (err) {
+        console.error("Wallpaper save error:", err);
+        showToast("Не вышло сохранить обои (проверь, не инкогнито ли и хватает ли места).");
+      }
     };
     document.getElementById("clearWallBtn").onclick = () => {
+      idbDeleteWall(getWallIdbKey()).catch(() => {});
+      wallLoadSeq++;
+      revokeActiveWallUrl();
       userData.settings.wallType = "preset";
       userData.settings.wallPreset = "dark";
       userData.settings.wallUrl = "";
