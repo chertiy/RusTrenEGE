@@ -103,8 +103,23 @@
     .subtitle {
       color: var(--muted);
       font-size: 0.86rem;
-      margin-top: 2px;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      display: inline-block;
+    }
+
+    .sync-dot.online { background: var(--ok); }
+    .sync-dot.syncing { background: var(--warn); }
 
     .top-actions {
       display: flex;
@@ -123,11 +138,29 @@
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .icon-btn:hover {
       border-color: var(--accent);
       transform: translateY(-1px);
+    }
+
+    .mini-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .stats {
@@ -146,9 +179,7 @@
       color: var(--muted);
     }
 
-    .stat-pill strong {
-      color: var(--text);
-    }
+    .stat-pill strong { color: var(--text); }
 
     .filters {
       display: flex;
@@ -250,9 +281,7 @@
       transition: 0.15s ease;
     }
 
-    .option:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
+    .option:hover:not(:disabled) { border-color: var(--accent); }
 
     .option.selected {
       border-color: var(--accent) !important;
@@ -275,9 +304,7 @@
       background: var(--warn-bg) !important;
     }
 
-    .option:disabled {
-      cursor: default;
-    }
+    .option:disabled { cursor: default; }
 
     .checkbox {
       width: 19px;
@@ -315,9 +342,7 @@
       color: var(--warn);
     }
 
-    .opt-body {
-      flex: 1;
-    }
+    .opt-body { flex: 1; }
 
     .opt-explain {
       margin-top: 6px;
@@ -328,9 +353,7 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .opt-explain strong {
-      color: #fff;
-    }
+    .opt-explain strong { color: #fff; }
 
     .actions {
       display: flex;
@@ -342,36 +365,34 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 11px 18px;
-      font-size: 0.94rem;
+      padding: 10px 16px;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-secondary {
       background: var(--card-2);
       border: 1px solid var(--border);
       color: var(--text);
     }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--accent); }
 
-    .btn-secondary:hover {
-      border-color: var(--accent);
+    .btn-danger {
+      background: var(--bad-bg);
+      border: 1px solid var(--bad);
+      color: #ff8e8e;
     }
+    .btn-danger:hover { filter: brightness(1.1); }
 
     .btn-ghost {
       background: transparent;
@@ -379,10 +400,23 @@
       color: var(--muted);
       margin-left: auto;
     }
+    .btn-ghost:hover { color: var(--bad); }
 
-    .btn-ghost:hover {
-      color: var(--bad);
+    .btn-google {
+      width: 100%;
+      background: #fff;
+      color: #1f2328;
+      border: 1px solid #d0d7de;
     }
+    .btn-google:hover { background: #f3f4f6; }
+
+    .btn-apple {
+      width: 100%;
+      background: #000;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .btn-apple:hover { background: #141414; }
 
     .feedback {
       margin-top: 16px;
@@ -403,25 +437,16 @@
       background: var(--bad-bg);
     }
 
-    .feedback h3 {
-      margin: 0 0 6px;
-      font-size: 0.98rem;
-    }
+    .feedback h3 { margin: 0 0 6px; font-size: 0.98rem; }
 
-    .mistake-list {
-      margin: 8px 0 0;
-      padding-left: 18px;
-    }
-
-    .mistake-list li {
-      margin-bottom: 6px;
-    }
+    .mistake-list { margin: 8px 0 0; padding-left: 18px; }
+    .mistake-list li { margin-bottom: 6px; }
 
     /* МОДАЛКИ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.62);
+      background: rgba(0, 0, 0, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
@@ -429,13 +454,11 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       max-height: 88vh;
       overflow-y: auto;
       background: var(--card);
@@ -452,10 +475,7 @@
       margin-bottom: 14px;
     }
 
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.15rem;
-    }
+    .modal-header h2 { margin: 0; font-size: 1.15rem; }
 
     .close-btn {
       background: transparent;
@@ -468,17 +488,105 @@
       cursor: pointer;
     }
 
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .banner {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      border: 1px solid var(--warn);
+      background: var(--warn-bg);
+      color: #ffd89b;
+    }
+
+    .banner.ok {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #b7f7cf;
+    }
+
+    .divider-text {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 12px 0;
+    }
+    .divider-text::before, .divider-text::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .profile-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .status-chip {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      margin-right: 4px;
+      margin-top: 4px;
+    }
+
+    .status-chip.ok { border-color: var(--ok); color: #8af0b4; background: var(--ok-bg); }
+    .status-chip.warn { border-color: var(--warn); color: #ffd48a; background: var(--warn-bg); }
+
     .setting-row {
       margin-bottom: 14px;
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
-
-    .setting-row:last-child {
-      border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
-    }
+    .setting-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
 
     .setting-label {
       display: flex;
@@ -517,9 +625,7 @@
       text-shadow: 0 1px 4px rgba(0,0,0,0.8);
     }
 
-    .preset-btn.active {
-      border-color: #fff;
-    }
+    .preset-btn.active { border-color: #fff; }
 
     .ach-grid {
       display: grid;
@@ -544,21 +650,9 @@
       background: var(--ok-bg);
     }
 
-    .ach-icon {
-      font-size: 1.4rem;
-      line-height: 1;
-    }
-
-    .ach-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .ach-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .ach-icon { font-size: 1.4rem; line-height: 1; }
+    .ach-title { font-weight: 700; font-size: 0.9rem; }
+    .ach-desc { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .acc-item {
       display: flex;
@@ -572,9 +666,7 @@
       gap: 8px;
     }
 
-    .acc-item.current {
-      border-color: var(--accent);
-    }
+    .acc-item.current { border-color: var(--accent); }
 
     .small-muted {
       font-size: 0.8rem;
@@ -589,7 +681,6 @@
       margin-top: 8px;
     }
 
-    /* ТОСТ УВЕДОМЛЕНИЕ */
     .toast-wrap {
       position: fixed;
       right: 16px;
@@ -598,6 +689,7 @@
       flex-direction: column;
       gap: 8px;
       z-index: 100;
+      max-width: 320px;
     }
 
     .toast {
@@ -625,11 +717,18 @@
     <header>
       <div>
         <h1>Тренажер ЕГЭ Русский (Статград)</h1>
-        <div class="subtitle">Аккаунт: <strong id="currentAccName">Гость</strong> - прогресс сохраняется автоматически</div>
+        <div class="subtitle">
+          <span class="sync-dot" id="syncDot"></span>
+          <span>Аккаунт: <strong id="currentAccName">Гость</strong></span>
+          <span id="syncStatusText">(локально)</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="openAchBtn">Ачивки (<span id="achCountTop">0</span>/10)</button>
-        <button class="icon-btn" id="openAccBtn">Аккаунт</button>
+        <button class="icon-btn" id="openAccBtn">
+          <span class="mini-avatar" id="headerAvatar">Г</span>
+          <span>Аккаунт</span>
+        </button>
         <button class="icon-btn" id="openSettingsBtn">Настройки</button>
       </div>
     </header>
@@ -681,7 +780,7 @@
     </div>
   </div>
 
-  <!-- МОДАЛКА: АККАУНТЫ И СИНХРОНИЗАЦИЯ -->
+  <!-- МОДАЛКА: АККАУНТЫ (ОБЛАКО + ЛОКАЛЬНЫЕ) -->
   <div class="modal-backdrop" id="accModal">
     <div class="modal">
       <div class="modal-header">
@@ -689,29 +788,129 @@
         <button class="close-btn" data-close="accModal">×</button>
       </div>
 
-      <div class="setting-row">
-        <div class="setting-label"><span>Твои профили на этом устройстве</span></div>
-        <div id="accList"></div>
+      <div class="tabs">
+        <button class="tab-btn active" id="authTabCloud">Облако (Google / Apple / Почта)</button>
+        <button class="tab-btn" id="authTabLocal">Локально и бэкап</button>
       </div>
 
-      <div class="setting-row">
-        <div class="setting-label"><span>Создать или войти в новый профиль</span></div>
-        <input class="input" id="newAccName" placeholder="Ник (например, Vladimir)" style="margin-bottom:8px;" />
-        <input class="input" id="newAccPass" type="password" placeholder="Пароль (необязательно)" />
-        <div class="row-flex">
-          <button class="btn btn-primary" id="createAccBtn">Создать / Войти</button>
+      <!-- ВКЛАДКА: ОБЛАКО -->
+      <div id="cloudPanel">
+        <div class="banner" id="cloudNotConfiguredBanner" style="display:none;">
+          Облачный вход пока не подключен. Вставь свои ключи в блок <strong>FIREBASE_CONFIG</strong> в файле <code>index.html</code> - после этого заработают Google, Apple, почта и живая синхронизация. Пока все сохраняется локально.
+        </div>
+
+        <!-- НЕ ВОШЕЛ -->
+        <div id="cloudSignedOutView">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="btn btn-google" id="googleSignInBtn">
+              <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/>
+                <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4c-7.7 0-14.3 4.3-17.7 10.7z"/>
+                <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.2C29.4 35.1 26.8 36 24 36c-5.3 0-9.7-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/>
+                <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.2C37.2 39 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/>
+              </svg>
+              <span>Продолжить с Google</span>
+            </button>
+            <button class="btn btn-apple" id="appleSignInBtn">
+              <svg width="16" height="18" viewBox="0 0 17 20" fill="currentColor" aria-hidden="true">
+                <path d="M13.6 10.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.2-.8-2.2-3.4zM11.6 4.4c.6-.7 1-1.7.9-2.7-.8 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6.9.1 1.9-.5 2.5-1.2z"/>
+              </svg>
+              <span>Продолжить с Apple</span>
+            </button>
+          </div>
+
+          <div class="divider-text">или по почте</div>
+
+          <div class="tabs">
+            <button class="tab-btn active" id="emailModeLogin">Вход</button>
+            <button class="tab-btn" id="emailModeRegister">Регистрация</button>
+            <button class="tab-btn" id="emailModeReset">Сброс пароля</button>
+          </div>
+
+          <form id="emailForm" style="display:flex;flex-direction:column;gap:8px;">
+            <input class="input" id="nameInput" placeholder="Имя / ник" style="display:none;" />
+            <input class="input" id="emailInput" type="email" placeholder="Почта (name@example.com)" required />
+            <input class="input" id="passInput" type="password" placeholder="Пароль (от 6 символов)" minlength="6" />
+            <button class="btn btn-primary" type="submit" id="emailSubmitBtn">Войти по почте</button>
+          </form>
+          <div class="small-muted">Для Apple входа в Firebase нужно отдельно включить Apple Developer Program (он платный). Google и почта работают на бесплатном тарифе.</div>
+        </div>
+
+        <!-- ВОШЕЛ В ОБЛАКО -->
+        <div id="cloudSignedInView" style="display:none;">
+          <div class="profile-head">
+            <div class="profile-avatar" id="cloudAvatar">U</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:1.02rem;word-break:break-word;" id="cloudDisplayName">Пользователь</div>
+              <div class="small-muted" style="margin-top:0;word-break:break-word;" id="cloudEmail">email</div>
+              <div id="verifyRow">
+                <span class="status-chip" id="emailVerifiedBadge"></span>
+                <button class="btn btn-secondary" id="resendVerifyBtn" style="padding:2px 8px;font-size:0.75rem;display:none;">Отправить письмо</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label"><span>Привязанные способы входа</span></div>
+            <div id="linkedProviders"></div>
+            <div class="row-flex">
+              <button class="btn btn-secondary" id="linkGoogleBtn" style="font-size:0.82rem;padding:7px 10px;display:none;">Привязать Google</button>
+              <button class="btn btn-secondary" id="linkAppleBtn" style="font-size:0.82rem;padding:7px 10px;display:none;">Привязать Apple</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label"><span>Профиль</span></div>
+            <div class="row-flex" style="margin-top:0;">
+              <input class="input" id="editNameInput" placeholder="Новое имя" style="flex:1;min-width:160px;" />
+              <button class="btn btn-secondary" id="editNameBtn">Сохранить имя</button>
+            </div>
+            <div class="row-flex" id="changePassRow">
+              <input class="input" id="newCloudPassInput" type="password" placeholder="Новый пароль (от 6 символов)" style="flex:1;min-width:160px;" />
+              <button class="btn btn-secondary" id="changePassBtn">Сменить пароль</button>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-label">
+              <span>Синхронизация</span>
+              <span class="small-muted" id="lastSyncLabel" style="margin:0;">-</span>
+            </div>
+            <div class="row-flex" style="margin-top:0;">
+              <button class="btn btn-primary" id="syncNowBtn">Синхронизировать</button>
+              <button class="btn btn-secondary" id="pullGuestBtn">Перенести из Гостя</button>
+              <button class="btn btn-secondary" id="cloudSignOutBtn">Выйти</button>
+              <button class="btn btn-danger" id="deleteAccBtn">Удалить аккаунт</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="setting-row">
-        <div class="setting-label"><span>Синхронизация между устройствами</span></div>
-        <textarea id="syncCodeArea" rows="3" placeholder="Сюда можно вставить код синхронизации с другого устройства"></textarea>
-        <div class="row-flex">
-          <button class="btn btn-secondary" id="exportSyncBtn">Скопировать код</button>
-          <button class="btn btn-primary" id="importSyncBtn">Импортировать</button>
-          <button class="btn btn-secondary" id="downloadBackupBtn">Скачать .json</button>
+      <!-- ВКЛАДКА: ЛОКАЛЬНЫЕ ПРОФИЛИ И БЭКАП -->
+      <div id="localPanel" style="display:none;">
+        <div class="setting-row">
+          <div class="setting-label"><span>Локальные профили на этом устройстве</span></div>
+          <div id="accList"></div>
         </div>
-        <div class="small-muted">На GitHub Pages нет сервера, поэтому профили хранятся локально в браузере, а через код выше можно в секунду перенести все статы, ачивки и настройки с компа на телефон.</div>
+
+        <div class="setting-row">
+          <div class="setting-label"><span>Создать или переключить локальный профиль</span></div>
+          <input class="input" id="newAccName" placeholder="Ник (например, Vladimir)" style="margin-bottom:8px;" />
+          <input class="input" id="newAccPass" type="password" placeholder="Пароль (необязательно)" />
+          <div class="row-flex">
+            <button class="btn btn-primary" id="createAccBtn">Создать / Войти</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-label"><span>Ручной перенос данных (код / .json)</span></div>
+          <textarea id="syncCodeArea" rows="3" placeholder="Сюда можно вставить код синхронизации с другого устройства"></textarea>
+          <div class="row-flex">
+            <button class="btn btn-secondary" id="exportSyncBtn">Скопировать код</button>
+            <button class="btn btn-primary" id="importSyncBtn">Импортировать</button>
+            <button class="btn btn-secondary" id="downloadBackupBtn">Скачать .json</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -762,14 +961,29 @@
           </label>
           <button class="btn btn-secondary" id="clearWallBtn">Сбросить обои</button>
         </div>
-        <div class="small-muted">Картинка сохраняется в браузере. Если файл слишком большой (больше ~2 МБ), браузер может не дать его сохранить.</div>
+        <div class="small-muted">Загруженные с устройства картинки хранятся только локально на этом устройстве. Пресеты, ссылки и стиль стекла синхронизируются с облаком.</div>
       </div>
     </div>
   </div>
 
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script>
+  <script type="module">
+    // ================================================================
+    // СЮДА ВСТАВЬ КОНФИГ ИЗ ТВОЕГО ПРОЕКТА FIREBASE
+    // (Project Settings -> General -> Your apps -> Web app -> firebaseConfig)
+    // Пока здесь стоят заглушки, сайт работает локально без ошибок.
+    // ================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "ВСТАВЬ_СЮДА_apiKey",
+      authDomain: "ТВОЙ_ПРОЕКТ.firebaseapp.com",
+      projectId: "ТВОЙ_ПРОЕКТ",
+      storageBucket: "ТВОЙ_ПРОЕКТ.firebasestorage.app",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:000000000000"
+    };
+    const FIREBASE_SDK_VERSION = "10.14.1";
+
     // ---------- УТИЛИТЫ ----------
     function shuffle(arr) {
       const a = arr.slice();
@@ -794,13 +1008,23 @@
       }[s]));
     }
 
+    function safeImageUrl(raw) {
+      try {
+        const u = new URL(raw);
+        if (u.protocol === "https:" || u.protocol === "http:") {
+          return u.href.replace(/["'\\()]/g, encodeURIComponent);
+        }
+      } catch {}
+      return "";
+    }
+
     function showToast(msg) {
       const wrap = document.getElementById("toastWrap");
       const el = document.createElement("div");
       el.className = "toast";
       el.textContent = msg;
       wrap.appendChild(el);
-      setTimeout(() => el.remove(), 3500);
+      setTimeout(() => el.remove(), 3800);
     }
 
     // ---------- БАЗА ДЛЯ ГЕНЕРАТОРА ----------
@@ -1099,7 +1323,7 @@
       { id: "forest", name: "Лес", bg: "radial-gradient(circle at 75% 20%, #10b981 0%, transparent 40%), linear-gradient(145deg, #061510 0%, #0f2920 100%)" }
     ];
 
-    // ---------- ХРАНИЛИЩЕ И АККАУНТЫ ----------
+    // ---------- ХРАНИЛИЩЕ ----------
     const META_KEY = "ege_app_meta_v2";
     const REFRESH_MS = 10 * 60 * 1000;
 
@@ -1116,7 +1340,23 @@
           wallPreset: "aurora",
           wallUrl: "",
           wallData: ""
-        }
+        },
+        updatedAt: 0
+      };
+    }
+
+    function normalizeUserData(raw) {
+      const def = defaultUserData();
+      if (!raw || typeof raw !== "object") return def;
+      return {
+        stats: {
+          ...def.stats,
+          ...(raw.stats || {}),
+          byCat: { ...def.stats.byCat, ...((raw.stats && raw.stats.byCat) || {}) }
+        },
+        achievements: Array.isArray(raw.achievements) ? [...new Set(raw.achievements)] : [],
+        settings: { ...def.settings, ...(raw.settings || {}) },
+        updatedAt: Number(raw.updatedAt) || 0
       };
     }
 
@@ -1134,34 +1374,120 @@
       return m;
     }
 
-    let meta = loadMeta();
-    let userData = loadUserData(meta.currentAccountId);
-
     function saveMeta() {
       localStorage.setItem(META_KEY, JSON.stringify(meta));
     }
 
-    function loadUserData(id) {
-      const def = defaultUserData();
+    function loadLocalData(id) {
       try {
         const raw = JSON.parse(localStorage.getItem("ege_data_v2_" + id));
-        if (!raw) return def;
-        return {
-          stats: { ...def.stats, ...(raw.stats || {}), byCat: { ...def.stats.byCat, ...((raw.stats && raw.stats.byCat) || {}) } },
-          achievements: Array.isArray(raw.achievements) ? raw.achievements : [],
-          settings: { ...def.settings, ...(raw.settings || {}) }
-        };
+        return normalizeUserData(raw);
       } catch {
-        return def;
+        return defaultUserData();
+      }
+    }
+
+    function loadCloudCache(uid) {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ege_cloud_cache_" + uid));
+        return raw ? normalizeUserData(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    let meta = loadMeta();
+    let userData = loadLocalData(meta.currentAccountId);
+
+    // Состояние Firebase
+    const fb = {
+      configured: Boolean(
+        FIREBASE_CONFIG &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.includes("ВСТАВЬ_СЮДА") &&
+        FIREBASE_CONFIG.projectId &&
+        !FIREBASE_CONFIG.projectId.includes("ТВОЙ_ПРОЕКТ")
+      ),
+      ready: false,
+      auth: null,
+      db: null,
+      mods: null,
+      user: null,
+      unsubSnapshot: null,
+      pushTimer: null,
+      applyingRemote: false,
+      lastSyncAt: null,
+      emailMode: "login"
+    };
+
+    function getActiveStorageKey() {
+      return fb.user ? "ege_cloud_cache_" + fb.user.uid : "ege_data_v2_" + meta.currentAccountId;
+    }
+
+    function setSyncIndicator(mode, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncStatusText");
+      dot.className = "sync-dot" + (mode === "online" ? " online" : mode === "syncing" ? " syncing" : "");
+      label.textContent = text;
+    }
+
+    function prepareCloudPayload(data) {
+      const cleanSettings = { ...data.settings, wallData: "" };
+      if (cleanSettings.wallType === "data") {
+        cleanSettings.wallType = "preset";
+      }
+      return {
+        stats: data.stats,
+        achievements: data.achievements,
+        settings: cleanSettings,
+        updatedAt: Date.now()
+      };
+    }
+
+    function scheduleCloudPush() {
+      if (!fb.user || !fb.db || fb.applyingRemote) return;
+      clearTimeout(fb.pushTimer);
+      setSyncIndicator("syncing", "(сохранение...)");
+      fb.pushTimer = setTimeout(() => pushToCloud(false), 600);
+    }
+
+    async function pushToCloud(showMessage = false) {
+      if (!fb.user || !fb.db || !fb.mods) return;
+      const { doc, setDoc } = fb.mods;
+      try {
+        const payload = prepareCloudPayload(userData);
+        userData.updatedAt = payload.updatedAt;
+        await setDoc(doc(fb.db, "users", fb.user.uid), payload, { merge: true });
+        fb.lastSyncAt = new Date();
+        setSyncIndicator("online", "(облако)");
+        updateLastSyncLabel();
+        if (showMessage) showToast("Синхронизировано с облаком!");
+      } catch (err) {
+        console.error("Cloud push error:", err);
+        setSyncIndicator("", "(ошибка сети)");
+        if (showMessage) showToast("Ошибка синхронизации: " + mapAuthError(err));
       }
     }
 
     function saveUserData() {
+      userData.updatedAt = Date.now();
       try {
-        localStorage.setItem("ege_data_v2_" + meta.currentAccountId, JSON.stringify(userData));
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(userData));
       } catch {
         showToast("Не удалось сохранить данные (возможно, слишком большие обои).");
       }
+      if (fb.user && !fb.applyingRemote) {
+        scheduleCloudPush();
+      }
+    }
+
+    function updateLastSyncLabel() {
+      const el = document.getElementById("lastSyncLabel");
+      if (!fb.lastSyncAt) {
+        el.textContent = "не синхронизировано";
+        return;
+      }
+      el.textContent = "обновлено в " + fb.lastSyncAt.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     }
 
     function applySettings() {
@@ -1175,7 +1501,9 @@
       if (s.wallType === "data" && s.wallData) {
         wl.style.background = `url("${s.wallData}") center/cover no-repeat`;
       } else if (s.wallType === "url" && s.wallUrl) {
-        wl.style.background = `url("${s.wallUrl}") center/cover no-repeat`;
+        const cleanUrl = safeImageUrl(s.wallUrl);
+        if (cleanUrl) wl.style.background = `url("${cleanUrl}") center/cover no-repeat`;
+        else wl.style.background = WALL_PRESETS[0].bg;
       } else {
         const p = WALL_PRESETS.find(x => x.id === s.wallPreset) || WALL_PRESETS[0];
         wl.style.background = p.bg;
@@ -1190,6 +1518,17 @@
       renderPresets();
     }
 
+    function renderAvatarInto(el, displayName, photoURL) {
+      if (photoURL) {
+        const safe = safeImageUrl(photoURL);
+        if (safe) {
+          el.innerHTML = `<img src="${safe}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;" />`;
+          return;
+        }
+      }
+      el.textContent = (displayName || "Г").trim().charAt(0).toUpperCase() || "Г";
+    }
+
     function renderStats() {
       const st = userData.stats;
       document.getElementById("statTotal").textContent = st.total;
@@ -1199,8 +1538,18 @@
       document.getElementById("statStreak").textContent = st.streak;
       document.getElementById("statBest").textContent = st.bestStreak;
       document.getElementById("achCountTop").textContent = userData.achievements.length;
-      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
-      document.getElementById("currentAccName").textContent = acc ? acc.name : "Гость";
+
+      let displayName = "Гость";
+      let photoURL = "";
+      if (fb.user) {
+        displayName = fb.user.displayName || (fb.user.email ? fb.user.email.split("@")[0] : "Профиль");
+        photoURL = fb.user.photoURL || "";
+      } else {
+        const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
+        displayName = acc ? acc.name : "Гость";
+      }
+      document.getElementById("currentAccName").textContent = displayName;
+      renderAvatarInto(document.getElementById("headerAvatar"), displayName, photoURL);
     }
 
     function checkAchievements() {
@@ -1255,27 +1604,29 @@
       const list = document.getElementById("accList");
       list.innerHTML = "";
       meta.accounts.forEach(acc => {
+        const isCurrent = !fb.user && acc.id === meta.currentAccountId;
         const row = document.createElement("div");
-        row.className = "acc-item" + (acc.id === meta.currentAccountId ? " current" : "");
+        row.className = "acc-item" + (isCurrent ? " current" : "");
         row.innerHTML = `
-          <div><strong>${escHtml(acc.name)}</strong>${acc.id === meta.currentAccountId ? " <span class='small-muted'>(текущий)</span>" : ""}</div>
+          <div><strong>${escHtml(acc.name)}</strong>${isCurrent ? " <span class='small-muted'>(текущий)</span>" : ""}</div>
           <div>
-            ${acc.id !== meta.currentAccountId ? `<button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;">Войти</button>` : ""}
+            ${!isCurrent ? `<button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;">Переключить</button>` : ""}
           </div>
         `;
         const b = row.querySelector("button");
         if (b) {
-          b.onclick = () => {
+          b.onclick = async () => {
+            if (fb.user) {
+              showToast("Сначала выйди из облачного аккаунта.");
+              return;
+            }
             if (acc.pass) {
               const p = prompt(`Пароль для профиля ${acc.name}:`);
-              if (p !== acc.pass) {
-                showToast("Неверный пароль.");
-                return;
-              }
+              if (p !== acc.pass) return showToast("Неверный пароль.");
             }
             meta.currentAccountId = acc.id;
             saveMeta();
-            userData = loadUserData(acc.id);
+            userData = loadLocalData(acc.id);
             applySettings();
             renderStats();
             renderAchievements();
@@ -1285,6 +1636,252 @@
         }
         list.appendChild(row);
       });
+    }
+
+    // ---------- ОБЛАЧНАЯ АВТОРИЗАЦИЯ (FIREBASE) ----------
+    function mapAuthError(err) {
+      const code = (err && err.code) || "";
+      const map = {
+        "auth/invalid-email": "Некорректный адрес почты.",
+        "auth/invalid-credential": "Неверная почта или пароль.",
+        "auth/user-not-found": "Аккаунт с такой почтой не найден.",
+        "auth/wrong-password": "Неверный пароль.",
+        "auth/email-already-in-use": "Эта почта уже зарегистрирована.",
+        "auth/weak-password": "Пароль слишком простой (нужно от 6 символов).",
+        "auth/too-many-requests": "Слишком много попыток, подожди пару минут.",
+        "auth/popup-blocked": "Браузер заблокировал окно входа - пробую редирект.",
+        "auth/popup-closed-by-user": "Окно входа закрыто.",
+        "auth/cancelled-popup-request": "Вход отменен.",
+        "auth/unauthorized-domain": "Добавь домен сайта в Firebase -> Authorized domains.",
+        "auth/operation-not-allowed": "Этот способ входа еще не включен в Firebase Console.",
+        "auth/requires-recent-login": "Для этого действия нужно заново выйти и войти.",
+        "auth/credential-already-in-use": "Этот аккаунт уже привязан к другому профилю.",
+        "auth/account-exists-with-different-credential": "Эта почта уже используется другим способом входа. Войди через него и привяжи второй в профиле.",
+        "auth/network-request-failed": "Нет связи с Firebase (проверь интернет или VPN)."
+      };
+      return map[code] || (err && err.message) || "Неизвестная ошибка.";
+    }
+
+    function renderCloudUI() {
+      const banner = document.getElementById("cloudNotConfiguredBanner");
+      const outView = document.getElementById("cloudSignedOutView");
+      const inView = document.getElementById("cloudSignedInView");
+
+      banner.style.display = fb.configured ? "none" : "block";
+
+      if (fb.user) {
+        outView.style.display = "none";
+        inView.style.display = "block";
+        const name = fb.user.displayName || (fb.user.email ? fb.user.email.split("@")[0] : "Пользователь");
+        document.getElementById("cloudDisplayName").textContent = name;
+        document.getElementById("cloudEmail").textContent = fb.user.email || "(почта скрыта)";
+        document.getElementById("editNameInput").value = fb.user.displayName || "";
+        renderAvatarInto(document.getElementById("cloudAvatar"), name, fb.user.photoURL || "");
+
+        const vBadge = document.getElementById("emailVerifiedBadge");
+        const resendBtn = document.getElementById("resendVerifyBtn");
+        if (fb.user.email) {
+          if (fb.user.emailVerified) {
+            vBadge.className = "status-chip ok";
+            vBadge.textContent = "Почта подтверждена";
+            resendBtn.style.display = "none";
+          } else {
+            vBadge.className = "status-chip warn";
+            vBadge.textContent = "Почта не подтверждена";
+            resendBtn.style.display = "inline-flex";
+          }
+        } else {
+          vBadge.className = "status-chip";
+          vBadge.textContent = "Вход через провайдера";
+          resendBtn.style.display = "none";
+        }
+
+        const providers = (fb.user.providerData || []).map(p => p.providerId);
+        const labels = { "google.com": "Google", "apple.com": "Apple", "password": "Почта и пароль" };
+        document.getElementById("linkedProviders").innerHTML = providers.length
+          ? providers.map(id => `<span class="status-chip ok">${escHtml(labels[id] || id)}</span>`).join("")
+          : `<span class="small-muted">Нет данных</span>`;
+
+        document.getElementById("linkGoogleBtn").style.display = providers.includes("google.com") ? "none" : "inline-flex";
+        document.getElementById("linkAppleBtn").style.display = providers.includes("apple.com") ? "none" : "inline-flex";
+        document.getElementById("changePassRow").style.display = providers.includes("password") ? "flex" : "none";
+        updateLastSyncLabel();
+      } else {
+        outView.style.display = "block";
+        inView.style.display = "none";
+      }
+    }
+
+    function detachSnapshot() {
+      if (fb.unsubSnapshot) {
+        fb.unsubSnapshot();
+        fb.unsubSnapshot = null;
+      }
+    }
+
+    async function attachCloudSync(user) {
+      detachSnapshot();
+      const { doc, getDoc, onSnapshot } = fb.mods;
+      const ref = doc(fb.db, "users", user.uid);
+
+      // Сначала мгновенно показываем кэш с этого устройства, если есть
+      const cached = loadCloudCache(user.uid);
+      if (cached) {
+        userData = cached;
+        applySettings();
+        renderStats();
+        renderAchievements();
+      }
+
+      setSyncIndicator("syncing", "(загрузка...)");
+      try {
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          // Новый облачный профиль - заливаем текущий локальный прогресс
+          await pushToCloud(false);
+          showToast("Профиль создан, локальный прогресс перенесен в облако!");
+        } else {
+          const remote = normalizeUserData(snap.data());
+          const localWallData = userData.settings.wallData || "";
+          const localWallIsData = userData.settings.wallType === "data" && localWallData;
+          fb.applyingRemote = true;
+          userData = remote;
+          if (localWallIsData && (!cached || cached.settings.wallType === "data")) {
+            userData.settings.wallType = "data";
+            userData.settings.wallData = localWallData;
+          }
+          localStorage.setItem(getActiveStorageKey(), JSON.stringify(userData));
+          fb.applyingRemote = false;
+          fb.lastSyncAt = new Date();
+          applySettings();
+          renderStats();
+          renderAchievements();
+          setSyncIndicator("online", "(облако)");
+          updateLastSyncLabel();
+        }
+      } catch (err) {
+        console.error("Initial sync error:", err);
+        setSyncIndicator("", "(оффлайн кэш)");
+        showToast("Не удалось загрузить облако: " + mapAuthError(err));
+      }
+
+      fb.unsubSnapshot = onSnapshot(ref, (snap) => {
+        if (!snap.exists() || snap.metadata.hasPendingWrites) return;
+        const remote = normalizeUserData(snap.data());
+        if (remote.updatedAt && remote.updatedAt <= (userData.updatedAt || 0)) return;
+        const keepWallData = userData.settings.wallData || "";
+        const keepType = userData.settings.wallType;
+        fb.applyingRemote = true;
+        userData = remote;
+        if (keepType === "data" && keepWallData) {
+          userData.settings.wallType = "data";
+          userData.settings.wallData = keepWallData;
+        }
+        localStorage.setItem(getActiveStorageKey(), JSON.stringify(userData));
+        fb.applyingRemote = false;
+        fb.lastSyncAt = new Date();
+        applySettings();
+        renderStats();
+        renderAchievements();
+        updateLastSyncLabel();
+      }, (err) => {
+        console.warn("Snapshot error:", err);
+      });
+    }
+
+    async function initFirebase() {
+      renderCloudUI();
+      if (!fb.configured) return;
+      try {
+        const base = `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}`;
+        const [appMod, authMod, fsMod] = await Promise.all([
+          import(`${base}/firebase-app.js`),
+          import(`${base}/firebase-auth.js`),
+          import(`${base}/firebase-firestore.js`)
+        ]);
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        fb.auth = authMod.getAuth(app);
+        fb.auth.useDeviceLanguage();
+        fb.db = fsMod.getFirestore(app);
+        fb.mods = { ...authMod, ...fsMod };
+        fb.ready = true;
+
+        try {
+          await authMod.getRedirectResult(fb.auth);
+        } catch (err) {
+          showToast(mapAuthError(err));
+        }
+
+        authMod.onAuthStateChanged(fb.auth, async (user) => {
+          fb.user = user || null;
+          renderCloudUI();
+          renderStats();
+          if (user) {
+            await attachCloudSync(user);
+          } else {
+            detachSnapshot();
+            setSyncIndicator("", "(локально)");
+            userData = loadLocalData(meta.currentAccountId);
+            applySettings();
+            renderStats();
+            renderAchievements();
+          }
+        });
+      } catch (err) {
+        console.warn("Firebase init skipped:", err);
+        setSyncIndicator("", "(локально, нет сети)");
+      }
+    }
+
+    function ensureFirebaseReady() {
+      if (!fb.configured) {
+        showToast("Сначала вставь FIREBASE_CONFIG в index.html.");
+        return false;
+      }
+      if (!fb.ready || !fb.auth) {
+        showToast("Firebase не загрузился (проверь интернет или VPN).");
+        return false;
+      }
+      return true;
+    }
+
+    function makeProvider(kind) {
+      if (kind === "google") {
+        const p = new fb.mods.GoogleAuthProvider();
+        p.setCustomParameters({ prompt: "select_account" });
+        return p;
+      }
+      const p = new fb.mods.OAuthProvider("apple.com");
+      p.addScope("email");
+      p.addScope("name");
+      return p;
+    }
+
+    async function signInWithProvider(kind) {
+      if (!ensureFirebaseReady()) return;
+      const provider = makeProvider(kind);
+      try {
+        await fb.mods.signInWithPopup(fb.auth, provider);
+        showToast("Вход выполнен!");
+      } catch (err) {
+        if (err.code === "auth/popup-blocked") {
+          showToast(mapAuthError(err));
+          await fb.mods.signInWithRedirect(fb.auth, provider);
+        } else {
+          showToast(mapAuthError(err));
+        }
+      }
+    }
+
+    async function linkProvider(kind) {
+      if (!ensureFirebaseReady() || !fb.user) return;
+      try {
+        await fb.mods.linkWithPopup(fb.user, makeProvider(kind));
+        renderCloudUI();
+        showToast("Способ входа успешно привязан!");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
     }
 
     // ---------- СОСТОЯНИЕ ИГРЫ И АВТООБНОВЛЕНИЕ ----------
@@ -1572,7 +2169,7 @@
       }
     }
 
-    // ---------- СОБЫТИЯ И МОДАЛКИ ----------
+    // ---------- СОБЫТИЯ ----------
     document.getElementById("filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
@@ -1592,12 +2189,13 @@
       showToast("Статистика сброшена");
     });
 
-    // Открытие/закрытие модалок
+    // Модалки
     document.getElementById("openAchBtn").onclick = () => {
       renderAchievements();
       document.getElementById("achModal").classList.add("open");
     };
     document.getElementById("openAccBtn").onclick = () => {
+      renderCloudUI();
       renderAccounts();
       document.getElementById("accModal").classList.add("open");
     };
@@ -1611,8 +2209,167 @@
       bg.onclick = e => { if (e.target === bg) bg.classList.remove("open"); };
     });
 
-    // Создание аккаунта
+    // Вкладки окна аккаунтов
+    document.getElementById("authTabCloud").onclick = () => {
+      document.getElementById("authTabCloud").classList.add("active");
+      document.getElementById("authTabLocal").classList.remove("active");
+      document.getElementById("cloudPanel").style.display = "block";
+      document.getElementById("localPanel").style.display = "none";
+    };
+    document.getElementById("authTabLocal").onclick = () => {
+      document.getElementById("authTabLocal").classList.add("active");
+      document.getElementById("authTabCloud").classList.remove("active");
+      document.getElementById("localPanel").style.display = "block";
+      document.getElementById("cloudPanel").style.display = "none";
+      renderAccounts();
+    };
+
+    // Режим формы почты
+    function setEmailMode(mode) {
+      fb.emailMode = mode;
+      document.getElementById("emailModeLogin").classList.toggle("active", mode === "login");
+      document.getElementById("emailModeRegister").classList.toggle("active", mode === "register");
+      document.getElementById("emailModeReset").classList.toggle("active", mode === "reset");
+      document.getElementById("nameInput").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("passInput").style.display = mode === "reset" ? "none" : "block";
+      document.getElementById("passInput").required = mode !== "reset";
+      document.getElementById("emailSubmitBtn").textContent =
+        mode === "register" ? "Создать аккаунт" : mode === "reset" ? "Отправить ссылку сброса" : "Войти по почте";
+    }
+    document.getElementById("emailModeLogin").onclick = () => setEmailMode("login");
+    document.getElementById("emailModeRegister").onclick = () => setEmailMode("register");
+    document.getElementById("emailModeReset").onclick = () => setEmailMode("reset");
+
+    document.getElementById("googleSignInBtn").onclick = () => signInWithProvider("google");
+    document.getElementById("appleSignInBtn").onclick = () => signInWithProvider("apple");
+    document.getElementById("linkGoogleBtn").onclick = () => linkProvider("google");
+    document.getElementById("linkAppleBtn").onclick = () => linkProvider("apple");
+
+    document.getElementById("emailForm").onsubmit = async (e) => {
+      e.preventDefault();
+      if (!ensureFirebaseReady()) return;
+      const email = document.getElementById("emailInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      const name = document.getElementById("nameInput").value.trim();
+
+      try {
+        if (fb.emailMode === "reset") {
+          await fb.mods.sendPasswordResetEmail(fb.auth, email);
+          showToast("Письмо для сброса пароля отправлено!");
+          setEmailMode("login");
+        } else if (fb.emailMode === "register") {
+          const cred = await fb.mods.createUserWithEmailAndPassword(fb.auth, email, pass);
+          if (name) {
+            await fb.mods.updateProfile(cred.user, { displayName: name });
+          }
+          try {
+            await fb.mods.sendEmailVerification(cred.user);
+            showToast("Аккаунт создан! Проверь почту для подтверждения.");
+          } catch {
+            showToast("Аккаунт создан!");
+          }
+          renderCloudUI();
+          renderStats();
+        } else {
+          await fb.mods.signInWithEmailAndPassword(fb.auth, email, pass);
+          showToast("Вход выполнен!");
+        }
+        document.getElementById("passInput").value = "";
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    document.getElementById("resendVerifyBtn").onclick = async () => {
+      if (!fb.user) return;
+      try {
+        await fb.mods.sendEmailVerification(fb.user);
+        showToast("Письмо отправлено повторно!");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    document.getElementById("editNameBtn").onclick = async () => {
+      if (!fb.user) return;
+      const newName = document.getElementById("editNameInput").value.trim();
+      if (!newName) return showToast("Введи имя.");
+      try {
+        await fb.mods.updateProfile(fb.user, { displayName: newName });
+        renderCloudUI();
+        renderStats();
+        showToast("Имя обновлено!");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    document.getElementById("changePassBtn").onclick = async () => {
+      if (!fb.user) return;
+      const np = document.getElementById("newCloudPassInput").value;
+      if (np.length < 6) return showToast("Пароль должен быть от 6 символов.");
+      try {
+        await fb.mods.updatePassword(fb.user, np);
+        document.getElementById("newCloudPassInput").value = "";
+        showToast("Пароль изменен!");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    document.getElementById("syncNowBtn").onclick = () => pushToCloud(true);
+
+    document.getElementById("pullGuestBtn").onclick = () => {
+      if (!fb.user) return;
+      const guest = loadLocalData("guest");
+      if (guest.stats.total === 0 && guest.achievements.length === 0) {
+        return showToast("В профиле Гость нет прогресса.");
+      }
+      if (!confirm(`Добавить прогресс из Гостя (решено: ${guest.stats.total}, ачивок: ${guest.achievements.length}) к облачному аккаунту?`)) return;
+      userData.stats.total += guest.stats.total;
+      userData.stats.perfect += guest.stats.perfect;
+      userData.stats.bestStreak = Math.max(userData.stats.bestStreak, guest.stats.bestStreak);
+      ["norms", "ortho", "n_nn", "punct"].forEach(k => {
+        userData.stats.byCat[k] = (userData.stats.byCat[k] || 0) + (guest.stats.byCat[k] || 0);
+      });
+      userData.achievements = [...new Set([...userData.achievements, ...guest.achievements])];
+      saveUserData();
+      checkAchievements();
+      renderStats();
+      renderAchievements();
+      pushToCloud(true);
+    };
+
+    document.getElementById("cloudSignOutBtn").onclick = async () => {
+      if (!fb.auth) return;
+      try {
+        await fb.mods.signOut(fb.auth);
+        showToast("Ты вышел из аккаунта.");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    document.getElementById("deleteAccBtn").onclick = async () => {
+      if (!fb.user) return;
+      if (!confirm("Точно удалить облачный аккаунт и все сохраненные данные? Это нельзя отменить.")) return;
+      const uid = fb.user.uid;
+      try {
+        detachSnapshot();
+        try {
+          await fb.mods.deleteDoc(fb.mods.doc(fb.db, "users", uid));
+        } catch {}
+        await fb.mods.deleteUser(fb.user);
+        localStorage.removeItem("ege_cloud_cache_" + uid);
+        showToast("Аккаунт удален.");
+      } catch (err) {
+        showToast(mapAuthError(err));
+      }
+    };
+
+    // Локальные профили
     document.getElementById("createAccBtn").onclick = () => {
+      if (fb.user) return showToast("Сначала выйди из облачного аккаунта.");
       const name = document.getElementById("newAccName").value.trim();
       const pass = document.getElementById("newAccPass").value;
       if (!name) return showToast("Введи никнейм.");
@@ -1626,7 +2383,7 @@
         meta.currentAccountId = id;
       }
       saveMeta();
-      userData = loadUserData(meta.currentAccountId);
+      userData = loadLocalData(meta.currentAccountId);
       document.getElementById("newAccName").value = "";
       document.getElementById("newAccPass").value = "";
       applySettings();
@@ -1636,10 +2393,9 @@
       showToast(`Активный профиль: ${name}`);
     };
 
-    // Экспорт / импорт кода синхронизации
+    // Ручной код синхронизации / .json бэкап
     document.getElementById("exportSyncBtn").onclick = async () => {
-      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
-      const payload = { version: 2, account: acc, data: userData };
+      const payload = { version: 2, data: userData };
       const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
       document.getElementById("syncCodeArea").value = code;
       try {
@@ -1656,29 +2412,24 @@
       try {
         const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
         if (!parsed || !parsed.data) throw new Error("bad format");
-        userData = {
-          ...defaultUserData(),
-          ...parsed.data,
-          stats: { ...defaultUserData().stats, ...(parsed.data.stats || {}) },
-          settings: { ...defaultUserData().settings, ...(parsed.data.settings || {}) }
-        };
+        userData = normalizeUserData(parsed.data);
         saveUserData();
         applySettings();
         renderStats();
         renderAchievements();
-        showToast("Данные и ачивки успешно синхронизированы!");
+        showToast("Данные и ачивки перенесены!");
       } catch {
         showToast("Ошибка: неверный код синхронизации.");
       }
     };
 
     document.getElementById("downloadBackupBtn").onclick = () => {
-      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
-      const blob = new Blob([JSON.stringify({ account: acc, data: userData }, null, 2)], { type: "application/json" });
+      const name = fb.user ? (fb.user.displayName || "cloud") : ((meta.accounts.find(a => a.id === meta.currentAccountId) || {}).name || "guest");
+      const blob = new Blob([JSON.stringify({ data: userData }, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `ege_backup_${(acc ? acc.name : "guest")}.json`;
+      a.download = `ege_backup_${name}.json`;
       a.click();
       URL.revokeObjectURL(url);
     };
@@ -1709,6 +2460,7 @@
     document.getElementById("applyWallUrlBtn").onclick = () => {
       const url = document.getElementById("wallUrlInput").value.trim();
       if (!url) return;
+      if (!safeImageUrl(url)) return showToast("Ссылка должна начинаться с http:// или https://");
       userData.settings.wallType = "url";
       userData.settings.wallUrl = url;
       saveUserData();
@@ -1765,6 +2517,7 @@
     tickTimer();
     generateQuestion();
     loadExternalTasks(false);
+    initFirebase();
   </script>
 </body>
 </html>
