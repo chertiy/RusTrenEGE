@@ -63,7 +63,7 @@
 
     .stats {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -357,6 +357,7 @@
         <div class="stat-pill">Решено: <strong id="statTotal">0</strong></div>
         <div class="stat-pill">Точных (+1): <strong id="statPerfect">0</strong></div>
         <div class="stat-pill">Точность: <strong id="statAcc">0%</strong></div>
+        <div class="stat-pill" id="refreshTimer">Обновление: <strong>10:00</strong></div>
       </div>
     </header>
 
@@ -476,7 +477,7 @@
       { task: "9", text: "заг..релый, р..внина, ск..чок", ok: false, why: "Разные буквы: загОрелый (О), рАвнина (А, искл.), скАчок (А)." },
       { task: "9", text: "од..чать, сц..нарий, прив..дение", ok: false, why: "Разные буквы: одИчать (И, дикий), сцЕнарий (Е), привИдение (И, видеться)." },
       { task: "9", text: "обм..кнуть, покл..нение, тв..рец", ok: true, why: "Во всех словах О: -мок- (погрузить), -клон- и -твор- без ударения пишутся с О." },
-      { task: "9", text: "к..снуться, выр..щенный, предл..гать", ok: true, why: "Во всех словах А: -кас- перед -а-? Стой: в кОснуться нет -а- -> О! Проверяй внимательно." },
+      { task: "9", text: "к..снуться, выр..щенный, предл..гать", ok: false, why: "Разные буквы: кОснуться (нет суффикса -а- -> О), вырАщенный (перед щ -> А), предлАгать (перед г -> А)." },
       { task: "9", text: "изб..ратель, зап..рать, бл..стать", ok: true, why: "Во всех словах И: есть суффикс -А- после корней -бир-, -пир-, -блист-." },
       { task: "9", text: "отр..слевой, з..рница, выр..вненный", ok: false, why: "Разные буквы: отрАслевой (А, искл.), зАрница (А, без ударения), вырОвненный (О, ровный)." },
       { task: "9", text: "обл..гчить, м..ценат, д..када", ok: true, why: "Во всех словах Е: облЕгчить (лЕгкий), мЕценат (словарное), дЕкада (словарное)." },
@@ -523,14 +524,6 @@
       { task: "12", text: "управля..мый, реша..мый", ok: true, why: "Оба слова I спр.: управляЕмый, решаЕмый." },
       { task: "12", text: "терп..щий, (они) вид..т", ok: true, why: "Оба слова II спр. (исключения): терпЯщий, видЯт." }
     ];
-
-    // Поправим один ряд с опечаткой в пояснении
-    ORTHO_ROWS[10] = {
-      task: "9",
-      text: "к..снуться, выр..щенный, предл..гать",
-      ok: false,
-      why: "Разные буквы: кОснуться (нет суффикса -а- -> О), вырАщенный (перед щ -> А), предлАгать (перед г -> А)."
-    };
 
     // 3. Н и НН (Задание 15)
     const N_BANK = [
@@ -761,7 +754,11 @@
       }
     ];
 
-    // ---------- СОСТОЯНИЕ ----------
+    // ---------- СОСТОЯНИЕ И АВТООБНОВЛЕНИЕ ----------
+    const REFRESH_MINUTES = 10;
+    let externalTasks = [];
+    let nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+
     const state = {
       cat: "all",
       current: null,
@@ -779,10 +776,25 @@
       document.getElementById("statAcc").textContent = pct + "%";
     }
 
+    async function loadExternalTasks() {
+      try {
+        const res = await fetch(`./tasks.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("tasks.json не найден");
+        const data = await res.json();
+        if (Array.isArray(data.tasks) && data.tasks.length > 0) {
+          externalTasks = data.tasks;
+          console.log("Обновлено заданий из tasks.json:", externalTasks.length);
+        }
+      } catch (err) {
+        console.warn("Работаем от встроенной базы:", err.message);
+      } finally {
+        nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+      }
+    }
+
     // ---------- ГЕНЕРАТОРЫ ВОПРОСОВ ----------
     function makeStressQuestion() {
       const picked = pickRandom(STRESS_BANK, 5);
-      // Делаем от 2 до 4 правильных вариантов
       const correctCount = randInt(2, 4);
       const flags = shuffle([
         ...Array(correctCount).fill(true),
@@ -876,6 +888,24 @@
     }
 
     function generateQuestion() {
+      // Если есть свежие задания из tasks.json - подмешиваем их в 50% случаев
+      const extPool = externalTasks.filter(t => state.cat === "all" || t.category === state.cat);
+      if (extPool.length > 0 && Math.random() < 0.5) {
+        const chosen = shuffle(extPool)[0];
+        state.current = {
+          task: chosen.task || "Внешнее задание",
+          topic: chosen.source ? `Источник: ${chosen.source}` : "Свежее задание",
+          question: chosen.question,
+          sentence: chosen.sentence || null,
+          options: shuffle(chosen.options),
+          key: "ext_" + (chosen.id || chosen.question.slice(0, 30))
+        };
+        state.selected = new Set();
+        state.checked = false;
+        renderQuestion();
+        return;
+      }
+
       const generators = {
         norms: makeStressQuestion,
         ortho: makeOrthoQuestion,
@@ -1042,70 +1072,21 @@
       saveStats();
     });
 
+    // Таймер обновления tasks.json
+    const timerPill = document.getElementById("refreshTimer");
+    setInterval(() => {
+      const left = Math.max(0, Math.floor((nextRefreshAt - Date.now()) / 1000));
+      const m = String(Math.floor(left / 60)).padStart(2, "0");
+      const s = String(left % 60).padStart(2, "0");
+      timerPill.innerHTML = `Обновление: <strong>${m}:${s}</strong>`;
+      if (left === 0) {
+        loadExternalTasks();
+      }
+    }, 1000);
+
     saveStats();
     generateQuestion();
-  </script>
-  // ---------- АВТООБНОВЛЕНИЕ ИЗ tasks.json КАЖДЫЕ 10 МИНУТ ----------
-const REFRESH_MINUTES = 10;
-let externalTasks = [];
-let nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
-
-async function loadExternalTasks() {
-  try {
-    const res = await fetch(`./tasks.json?t=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("tasks.json не найден");
-    const data = await res.json();
-    if (Array.isArray(data.tasks) && data.tasks.length > 0) {
-      externalTasks = data.tasks;
-      console.log("Обновлено заданий из tasks.json:", externalTasks.length);
-    }
-  } catch (err) {
-    console.warn("Работаем от встроенной базы:", err.message);
-  } finally {
-    nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
-  }
-}
-
-// Перехватываем generateQuestion, чтобы подмешивать задания из tasks.json
-const _origGenerateQuestion = generateQuestion;
-generateQuestion = function () {
-  const pool = externalTasks.filter(t => state.cat === "all" || t.category === state.cat);
-  if (pool.length > 0 && Math.random() < 0.5) {
-    const chosen = shuffle(pool)[0];
-    state.current = {
-      task: chosen.task || "Внешнее задание",
-      topic: chosen.source ? `Источник: ${chosen.source}` : "Свежее задание",
-      question: chosen.question,
-      sentence: chosen.sentence || null,
-      options: shuffle(chosen.options),
-      key: "ext_" + (chosen.id || chosen.question.slice(0, 30))
-    };
-    state.selected = new Set();
-    state.checked = false;
-    renderQuestion();
-    return;
-  }
-  _origGenerateQuestion();
-};
-
-// Небольшой таймер в шапке
-const timerPill = document.createElement("div");
-timerPill.className = "stat-pill";
-timerPill.id = "refreshTimer";
-timerPill.textContent = "Обновление: 10:00";
-document.querySelector(".stats").appendChild(timerPill);
-
-setInterval(() => {
-  const left = Math.max(0, Math.floor((nextRefreshAt - Date.now()) / 1000));
-  const m = String(Math.floor(left / 60)).padStart(2, "0");
-  const s = String(left % 60).padStart(2, "0");
-  timerPill.innerHTML = `Обновление: <strong>${m}:${s}</strong>`;
-  if (left === 0) {
     loadExternalTasks();
-  }
-}, 1000);
-
-// Первый запуск при открытии страницы
-loadExternalTasks();
+  </script>
 </body>
 </html>
