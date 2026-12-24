@@ -785,6 +785,8 @@
           const seen = new Set(externalTasks.map(t => t.sentence || t.question));
           let added = 0;
           for (const task of data.tasks) {
+            // Строго только задания с 5 вариантами ответа
+            if (!Array.isArray(task.options) || task.options.length !== 5) continue;
             const key = task.sentence || task.question;
             if (!seen.has(key)) {
               externalTasks.push(task);
@@ -897,7 +899,11 @@
     }
 
     function generateQuestion() {
-      const extPool = externalTasks.filter(t => state.cat === "all" || t.category === state.cat);
+      const extPool = externalTasks.filter(t =>
+        (state.cat === "all" || t.category === state.cat) &&
+        Array.isArray(t.options) &&
+        t.options.length === 5
+      );
       if (extPool.length > 0 && Math.random() < 0.5) {
         const chosen = shuffle(extPool)[0];
         state.current = {
