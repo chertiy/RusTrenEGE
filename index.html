@@ -9,17 +9,20 @@
       --bg: #0f1115;
       --card: #171a21;
       --card-2: #1f242e;
-      --border: #2a303c;
+      --border: rgba(255, 255, 255, 0.1);
       --text: #e8ecf2;
       --muted: #9aa4b2;
       --accent: #5b8cff;
-      --accent-hover: #4678f5;
       --ok: #2ecc71;
-      --ok-bg: rgba(46, 204, 113, 0.14);
+      --ok-bg: rgba(46, 204, 113, 0.16);
       --bad: #ff5c5c;
-      --bad-bg: rgba(255, 92, 92, 0.14);
+      --bad-bg: rgba(255, 92, 92, 0.16);
       --warn: #f5a623;
-      --warn-bg: rgba(245, 166, 35, 0.14);
+      --warn-bg: rgba(245, 166, 35, 0.16);
+      --glass-blur: 18px;
+      --glass-alpha: 0.55;
+      --glass-bg: rgba(23, 26, 33, var(--glass-alpha));
+      --glass-bg-2: rgba(31, 36, 46, calc(var(--glass-alpha) + 0.08));
     }
 
     * { box-sizing: border-box; }
@@ -30,12 +33,54 @@
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding: 18px 14px 44px;
       line-height: 1.5;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #wallpaperLayer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background 0.3s ease;
+    }
+
+    #wallpaperScrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(8, 10, 14, 0.48);
+      pointer-events: none;
+    }
+
+    body.liquid-glass .card,
+    body.liquid-glass .stat-pill,
+    body.liquid-glass .filter-btn,
+    body.liquid-glass .icon-btn,
+    body.liquid-glass .modal,
+    body.liquid-glass .option,
+    body.liquid-glass .sentence-box,
+    body.liquid-glass .toast {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    body.liquid-glass .option,
+    body.liquid-glass .sentence-box {
+      background: var(--glass-bg-2);
     }
 
     .container {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
@@ -43,9 +88,9 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     h1 {
@@ -57,14 +102,39 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .stats {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .stat-pill {
@@ -72,7 +142,7 @@
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
 
@@ -84,7 +154,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .filter-btn {
@@ -104,16 +174,16 @@
     }
 
     .filter-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #fff !important;
       font-weight: 600;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
@@ -174,7 +244,7 @@
       border: 1px solid var(--border);
       color: var(--text);
       padding: 12px 14px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-size: 0.96rem;
       cursor: pointer;
       transition: 0.15s ease;
@@ -185,24 +255,24 @@
     }
 
     .option.selected {
-      border-color: var(--accent);
-      background: rgba(91, 140, 255, 0.12);
+      border-color: var(--accent) !important;
+      background: rgba(91, 140, 255, 0.18) !important;
     }
 
     .option.state-correct {
-      border-color: var(--ok);
-      background: var(--ok-bg);
+      border-color: var(--ok) !important;
+      background: var(--ok-bg) !important;
     }
 
     .option.state-wrong {
-      border-color: var(--bad);
-      background: var(--bad-bg);
+      border-color: var(--bad) !important;
+      background: var(--bad-bg) !important;
     }
 
     .option.state-missed {
-      border-color: var(--warn);
-      border-style: dashed;
-      background: var(--warn-bg);
+      border-color: var(--warn) !important;
+      border-style: dashed !important;
+      background: var(--warn-bg) !important;
     }
 
     .option:disabled {
@@ -210,8 +280,8 @@
     }
 
     .checkbox {
-      width: 18px;
-      height: 18px;
+      width: 19px;
+      height: 19px;
       border-radius: 5px;
       border: 2px solid var(--muted);
       display: inline-flex;
@@ -251,13 +321,15 @@
 
     .opt-explain {
       margin-top: 6px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.4;
+      font-size: 0.85rem;
+      color: #cdd5e0;
+      line-height: 1.45;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .opt-explain strong {
-      color: var(--text);
+      color: #fff;
     }
 
     .actions {
@@ -283,7 +355,7 @@
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
+      filter: brightness(1.08);
     }
 
     .btn-primary:disabled {
@@ -342,24 +414,233 @@
     }
 
     .mistake-list li {
-      margin-bottom: 5px;
+      margin-bottom: 6px;
+    }
+
+    /* МОДАЛКИ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .setting-row {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .input, textarea {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .preset-btn {
+      height: 44px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+    }
+
+    .preset-btn.active {
+      border-color: #fff;
+    }
+
+    .ach-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .ach-card {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      opacity: 0.55;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ach-card.unlocked {
+      opacity: 1;
+      border-color: var(--ok);
+      background: var(--ok-bg);
+    }
+
+    .ach-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .ach-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .ach-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .acc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .acc-item.current {
+      border-color: var(--accent);
+    }
+
+    .small-muted {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .row-flex {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    /* ТОСТ УВЕДОМЛЕНИЕ */
+    .toast-wrap {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 100;
+    }
+
+    .toast {
+      background: var(--card);
+      border: 1px solid var(--ok);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      animation: slideIn 0.2s ease;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
+  <div id="wallpaperLayer"></div>
+  <div id="wallpaperScrim"></div>
+
   <div class="container">
     <header>
       <div>
         <h1>Тренажер ЕГЭ Русский (Статград)</h1>
-        <div class="subtitle">Бесконечная генерация, перемешивание и разбор каждой ошибки</div>
+        <div class="subtitle">Аккаунт: <strong id="currentAccName">Гость</strong> - прогресс сохраняется автоматически</div>
       </div>
-      <div class="stats">
-        <div class="stat-pill">Решено: <strong id="statTotal">0</strong></div>
-        <div class="stat-pill">Точных (+1): <strong id="statPerfect">0</strong></div>
-        <div class="stat-pill">Точность: <strong id="statAcc">0%</strong></div>
-        <div class="stat-pill" id="refreshTimer">Обновление: <strong>10:00</strong></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="openAchBtn">Ачивки (<span id="achCountTop">0</span>/10)</button>
+        <button class="icon-btn" id="openAccBtn">Аккаунт</button>
+        <button class="icon-btn" id="openSettingsBtn">Настройки</button>
       </div>
     </header>
+
+    <div class="stats">
+      <div class="stat-pill">Решено: <strong id="statTotal">0</strong></div>
+      <div class="stat-pill">Точных (+1): <strong id="statPerfect">0</strong></div>
+      <div class="stat-pill">Точность: <strong id="statAcc">0%</strong></div>
+      <div class="stat-pill">Серия: <strong id="statStreak">0</strong> (макс. <strong id="statBest">0</strong>)</div>
+      <div class="stat-pill" id="refreshTimer">Обновление: <strong>10:00</strong></div>
+    </div>
 
     <div class="filters" id="filters">
       <button class="filter-btn active" data-cat="all">Все разделы</button>
@@ -389,6 +670,105 @@
     </main>
   </div>
 
+  <!-- МОДАЛКА: АЧИВКИ -->
+  <div class="modal-backdrop" id="achModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Достижения</h2>
+        <button class="close-btn" data-close="achModal">×</button>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: АККАУНТЫ И СИНХРОНИЗАЦИЯ -->
+  <div class="modal-backdrop" id="accModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Аккаунты и синхронизация</h2>
+        <button class="close-btn" data-close="accModal">×</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><span>Твои профили на этом устройстве</span></div>
+        <div id="accList"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><span>Создать или войти в новый профиль</span></div>
+        <input class="input" id="newAccName" placeholder="Ник (например, Vladimir)" style="margin-bottom:8px;" />
+        <input class="input" id="newAccPass" type="password" placeholder="Пароль (необязательно)" />
+        <div class="row-flex">
+          <button class="btn btn-primary" id="createAccBtn">Создать / Войти</button>
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><span>Синхронизация между устройствами</span></div>
+        <textarea id="syncCodeArea" rows="3" placeholder="Сюда можно вставить код синхронизации с другого устройства"></textarea>
+        <div class="row-flex">
+          <button class="btn btn-secondary" id="exportSyncBtn">Скопировать код</button>
+          <button class="btn btn-primary" id="importSyncBtn">Импортировать</button>
+          <button class="btn btn-secondary" id="downloadBackupBtn">Скачать .json</button>
+        </div>
+        <div class="small-muted">На GitHub Pages нет сервера, поэтому профили хранятся локально в браузере, а через код выше можно в секунду перенести все статы, ачивки и настройки с компа на телефон.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА: НАСТРОЙКИ И КАСТОМИЗАЦИЯ -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Настройки и оформление</h2>
+        <button class="close-btn" data-close="settingsModal">×</button>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>Режим "Жидкое стекло"</span>
+          <input type="checkbox" id="glassToggle" />
+        </div>
+        <div class="setting-label">
+          <span>Сила размытия: <strong id="blurVal">18</strong>px</span>
+        </div>
+        <input type="range" id="blurRange" min="4" max="36" value="18" style="width:100%;" />
+        <div class="setting-label" style="margin-top:8px;">
+          <span>Плотность стекла: <strong id="alphaVal">55</strong>%</span>
+        </div>
+        <input type="range" id="alphaRange" min="15" max="85" value="55" style="width:100%;" />
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>Цвет акцента</span>
+          <input type="color" id="accentPicker" value="#5b8cff" />
+        </div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><span>Готовые обои</span></div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label"><span>Свои обои (ссылка или файл)</span></div>
+        <input class="input" id="wallUrlInput" placeholder="Вставь ссылку на картинку (https://...)" />
+        <div class="row-flex">
+          <button class="btn btn-secondary" id="applyWallUrlBtn">Применить ссылку</button>
+          <label class="btn btn-secondary" style="display:inline-block;">
+            Загрузить фото
+            <input type="file" id="wallFileInput" accept="image/*" style="display:none;" />
+          </label>
+          <button class="btn btn-secondary" id="clearWallBtn">Сбросить обои</button>
+        </div>
+        <div class="small-muted">Картинка сохраняется в браузере. Если файл слишком большой (больше ~2 МБ), браузер может не дать его сохранить.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
   <script>
     // ---------- УТИЛИТЫ ----------
     function shuffle(arr) {
@@ -408,9 +788,22 @@
       return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
-    // ---------- БАЗА ДЛЯ ГЕНЕРАТОРА ----------
+    function escHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
 
-    // 1. УДАРЕНИЯ (Задание 4)
+    function showToast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }
+
+    // ---------- БАЗА ДЛЯ ГЕНЕРАТОРА ----------
     const STRESS_BANK = [
       { ok: "откУпорить", bad: "откупОрить", why: "В глаголе ударение на У: откУпорить (как укУпорить)." },
       { ok: "завИдно", bad: "зАвидно", why: "Наречие от 'завидный' - ударение всегда на И: завИдно." },
@@ -420,7 +813,7 @@
       { ok: "сОгнутый", bad: "согнУтый", why: "Причастие с приставкой с- от 'согнуть' - ударение на О: сОгнутый." },
       { ok: "прибЫв", bad: "прИбыв", why: "В деепричастии ударение на Ы: прибЫв." },
       { ok: "красИвее", bad: "красивЕе", why: "Сравнительная степень сохраняет ударение на И: красИвее." },
-      { ok: "облегчИть", bad: "облЕгчить", why: "Ударение на окончание/суффикс: облегчИть." },
+      { ok: "облегчИть", bad: "облЕгчить", why: "Ударение на суффикс: облегчИть." },
       { ok: "цемЕнт", bad: "цЕмент", why: "Запомни: цемЕнт (ударение на второй слог)." },
       { ok: "граждАнство", bad: "грАжданство", why: "Ударение на А: граждАнство." },
       { ok: "жалюзИ", bad: "жАлюзи", why: "Французское заимствование, ударение на последний слог: жалюзИ." },
@@ -454,7 +847,7 @@
       { ok: "досУг", bad: "дОсуг", why: "Ударение на У: досУг." },
       { ok: "еретИк", bad: "ерЕтик", why: "Ударение на И: еретИк." },
       { ok: "знАчимость", bad: "значИмость", why: "Ударение на А: знАчимость (от 'знАчимый')." },
-      { ok: "клАла", bad: "клалА", why: "Исключение среди глаголов ж. р. прошедшего времени: клАла (а также крАлась, послАла)." },
+      { ok: "клАла", bad: "клалА", why: "Исключение среди глаголов ж. р. прошедшего времени: клАла (как крАлась, послАла)." },
       { ok: "звонИт", bad: "звОнит", why: "В глаголе звонИть ударение всегда на окончании: звонИт, позвонИт." },
       { ok: "мусоропровОд", bad: "мусоропрОвод", why: "Как газопровОд и нефтепровОд: мусоропровОд." },
       { ok: "партЕр", bad: "пАртер", why: "Французское слово, ударение на последний слог: партЕр." },
@@ -464,68 +857,62 @@
       { ok: "чЕрпать", bad: "черпАть", why: "Ударение на Е: чЕрпать." }
     ];
 
-    // 2. ОРФОГРАФИЯ (Задания 9-12)
     const ORTHO_ROWS = [
-      // Задание 9
-      { task: "9", text: "оп..раться, сж..гать, зап..наться", ok: true, why: "Чередование Е/И: везде есть суффикс -А-, поэтому пишется И." },
-      { task: "9", text: "изм..рение, бл..стящий, т..рраса", ok: true, why: "Во всех словах Е: мЕра, чередование -блест- (нет -а-), терраса (словарное)." },
-      { task: "9", text: "пл..вчиха, обм..кнуть, погл..щать", ok: true, why: "Во всех словах О: пловчиха (исключение), -мок- (погрузить в жидкость), глОтка." },
-      { task: "9", text: "ув..дать (от горя), пром..кашка, оч..рование", ok: false, why: "Разные буквы: увЯдать (Я), промОкашка (О), очАрование (А)." },
+      { task: "9", text: "оп..раться, сж..гать, зап..наться", ok: true, why: "Везде И: чередование Е/И в корнях -пир-/-жиг-/-пин- перед суффиксом -А-." },
+      { task: "9", text: "изм..рение, бл..стящий, т..рраса", ok: true, why: "Везде Е: измЕрение (мЕра), блЕстящий (нет -а-), тЕрраса (словарное)." },
+      { task: "9", text: "пл..вчиха, обм..кнуть, погл..щать", ok: true, why: "Везде О: плОвчиха (искл.), обмОкнуть (погрузить в жидкость), поглОщать (глОтка)." },
+      { task: "9", text: "ув..дать (от горя), пром..кашка, оч..рование", ok: false, why: "Разные буквы: увЯдать (вянуть -> Я), промОкашка (впитывать -> О), очАрование (чары -> А)." },
       { task: "9", text: "инт..рпретация, прив..легия, р..гламент", ok: false, why: "Разные буквы: интЕрпретация (Е), привИлегия (И), рЕгламент (Е)." },
-      { task: "9", text: "б..гровый, к..рдинальный, р..внобедренный", ok: true, why: "Во всех словах А: багровый (словарное), кардинальный, равнобедренный (равный)." },
-      { task: "9", text: "в..ртуоз, ин..циатива, расст..лать", ok: true, why: "Во всех словах И: виртуоз, инициатива, расстилать (-стил- перед -а-)." },
-      { task: "9", text: "заг..релый, р..внина, ск..чок", ok: false, why: "Разные буквы: загОрелый (О), рАвнина (А, искл.), скАчок (А)." },
-      { task: "9", text: "од..чать, сц..нарий, прив..дение", ok: false, why: "Разные буквы: одИчать (И, дикий), сцЕнарий (Е), привИдение (И, видеться)." },
-      { task: "9", text: "обм..кнуть, покл..нение, тв..рец", ok: true, why: "Во всех словах О: -мок- (погрузить), -клон- и -твор- без ударения пишутся с О." },
-      { task: "9", text: "к..снуться, выр..щенный, предл..гать", ok: false, why: "Разные буквы: кОснуться (нет суффикса -а- -> О), вырАщенный (перед щ -> А), предлАгать (перед г -> А)." },
-      { task: "9", text: "изб..ратель, зап..рать, бл..стать", ok: true, why: "Во всех словах И: есть суффикс -А- после корней -бир-, -пир-, -блист-." },
-      { task: "9", text: "отр..слевой, з..рница, выр..вненный", ok: false, why: "Разные буквы: отрАслевой (А, искл.), зАрница (А, без ударения), вырОвненный (О, ровный)." },
-      { task: "9", text: "обл..гчить, м..ценат, д..када", ok: true, why: "Во всех словах Е: облЕгчить (лЕгкий), мЕценат (словарное), дЕкада (словарное)." },
-      { task: "9", text: "к..сательная, сл..гаемое, ср..внять", ok: true, why: "Во всех словах А: -кас- (есть -а-), -лаг- (перед г), -равн- (делать равным)." },
-      { task: "9", text: "попл..вок, р..сток, г..ризонт", ok: false, why: "Разные буквы: поплАвок (А, искл.), рОсток (О, искл.), гОризонт (О)." },
+      { task: "9", text: "б..гровый, к..рдинальный, р..внобедренный", ok: true, why: "Везде А: бАгровый (словарное), кАрдинальный (словарное), рАвнобедренный (равный)." },
+      { task: "9", text: "в..ртуоз, ин..циатива, расст..лать", ok: true, why: "Везде И: вИртуоз (словарное), инИциатива (словарное), расстИлать (есть -а-)." },
+      { task: "9", text: "заг..релый, р..внина, ск..чок", ok: false, why: "Разные буквы: загОрелый (без ударения О), рАвнина (искл. А), скАчок (перед к -> А)." },
+      { task: "9", text: "од..чать, сц..нарий, прив..дение", ok: false, why: "Разные буквы: одИчать (дикий -> И), сцЕнарий (сцена -> Е), привИдение (видеться -> И)." },
+      { task: "9", text: "обм..кнуть, покл..нение, тв..рец", ok: true, why: "Везде О: обмОкнуть (погрузить), поклОнение и твОрец (без ударения О)." },
+      { task: "9", text: "к..снуться, выр..щенный, предл..гать", ok: false, why: "Разные буквы: кОснуться (нет -а- -> О), вырАщенный (перед щ -> А), предлАгать (перед г -> А)." },
+      { task: "9", text: "изб..ратель, зап..рать, бл..стать", ok: true, why: "Везде И: корни -бир-, -пир-, -блист- с суффиксом -А-." },
+      { task: "9", text: "отр..слевой, з..рница, выр..вненный", ok: false, why: "Разные буквы: отрАслевой (искл. А), зАрница (без ударения А), вырОвненный (ровный -> О)." },
+      { task: "9", text: "обл..гчить, м..ценат, д..када", ok: true, why: "Везде Е: облЕгчить (легкий), мЕценат (словарное), дЕкада (словарное)." },
+      { task: "9", text: "к..сательная, сл..гаемое, ср..внять", ok: true, why: "Везде А: кАсательная (есть -а-), слАгаемое (перед г), срАвнять (делать равным)." },
+      { task: "9", text: "попл..вок, р..сток, г..ризонт", ok: false, why: "Разные буквы: поплАвок (искл. А), рОсток (искл. О), гОризонт (словарное О)." },
 
-      // Задание 10
-      { task: "10", text: "пр..оритет, пр..чудливый, пр..баутка", ok: true, why: "Во всех словах И: приоритет (словарное), причудливый, прибаутка." },
-      { task: "10", text: "пред..юльский, без..нициативный, об..скать", ok: true, why: "Во всех словах Ы: после русских приставок на согласную И меняется на Ы." },
+      { task: "10", text: "пр..оритет, пр..чудливый, пр..баутка", ok: true, why: "Везде И: прИоритет (словарное), прИчудливый, прИбаутка." },
+      { task: "10", text: "пред..юльский, без..нициативный, об..скать", ok: true, why: "Везде Ы: после русских приставок на согласную И меняется на Ы." },
       { task: "10", text: "и..подтишка, бе..дарный, ра..жечь", ok: false, why: "Разные буквы: иСподтишка (перед глухой п), беЗдарный (перед д), раЗжечь (перед ж)." },
       { task: "10", text: "с..есть, суб..ект, в..южный", ok: false, why: "Разные знаки: сЪесть, субЪект (Ъ после приставок), вЬюжный (Ь в корне)." },
-      { task: "10", text: "пр..неприятный, пр..града, беспр..станный", ok: true, why: "Во всех словах Е: пренеприятный (=очень), преграда (=пере-), беспрестанный (=неперестающий)." },
-      { task: "10", text: "вз..скать, пост..мпрессионизм, меж..нститутский", ok: false, why: "Разные буквы: взЫскать (Ы), но после пост- и меж- всегда И (постИмпрессионизм, межИнститутский)." },
-      { task: "10", text: "не..деланный, бе..чувственный, и..поведь", ok: true, why: "Во всех словах С: неизменяемая приставка С- (неСделанный), а также беС- и иС- перед глухими." },
-      { task: "10", text: "об..ем, ин..екция, сверх..естественный", ok: true, why: "Во всех словах Ъ: после приставок на согласную перед Е, Ё, Ю, Я." },
-      { task: "10", text: "дез..нформация, с..митировать, контр..гра", ok: true, why: "Во всех словах И: после иноязычных приставок дез-, контр- и в слове сИмитировать." },
-      { task: "10", text: "бе..крайний, и..царапать, ра..фасовать", ok: true, why: "Во всех словах С: перед глухими согласными к, ц, ф." },
-      { task: "10", text: "пр..ступить (закон), пр..возносить, пр..следовать", ok: true, why: "Во всех словах Е: преступить (=переступить), превозносить, преследовать." },
-      { task: "10", text: "не..гибаемый, во..хождение, бе..вкусный", ok: false, why: "Разные буквы: неСгибаемый (приставка С-), воСхождение (перед глухой х), беЗвкусный (перед в)." },
-      { task: "10", text: "пред..явитель, об..яснить, ад..ютант", ok: true, why: "Во всех словах Ъ: после приставок на согласную и в иноязычном слове адЪютант." },
-      { task: "10", text: "сверх..нтересный, меж..гровой, вз..мать", ok: true, why: "Во всех словах И: после сверх- и меж-, а также в слове-исключении взИмать." },
+      { task: "10", text: "пр..неприятный, пр..града, беспр..станный", ok: true, why: "Везде Е: прЕнеприятный (=очень), прЕграда (=пере-), беспрЕстанный (=неперестающий)." },
+      { task: "10", text: "вз..скать, пост..мпрессионизм, меж..нститутский", ok: false, why: "Разные буквы: взЫскать (Ы), но после пост- и меж- всегда И." },
+      { task: "10", text: "не..деланный, бе..чувственный, и..поведь", ok: true, why: "Везде С: неСделанный (неизменяемая приставка С-), беСчувственный и иСповедь (перед глухими)." },
+      { task: "10", text: "об..ем, ин..екция, сверх..естественный", ok: true, why: "Везде Ъ: после приставок на согласную перед Е, Ё, Ю, Я." },
+      { task: "10", text: "дез..нформация, с..митировать, контр..гра", ok: true, why: "Везде И: после иноязычных приставок дез-, контр- и в слове сИмитировать." },
+      { task: "10", text: "бе..крайний, и..царапать, ра..фасовать", ok: true, why: "Везде С: перед глухими согласными к, ц, ф." },
+      { task: "10", text: "пр..ступить (закон), пр..возносить, пр..следовать", ok: true, why: "Везде Е: прЕступить (=переступить), прЕвозносить, прЕследовать." },
+      { task: "10", text: "не..гибаемый, во..хождение, бе..вкусный", ok: false, why: "Разные буквы: неСгибаемый (С-), воСхождение (перед глухой х), беЗвкусный (перед в)." },
+      { task: "10", text: "пред..явитель, об..яснить, ад..ютант", ok: true, why: "Везде Ъ: предЪявитель, обЪяснить, адЪютант (словарное)." },
+      { task: "10", text: "сверх..нтересный, меж..гровой, вз..мать", ok: true, why: "Везде И: после сверх- и меж-, а также исключение взИмать." },
 
-      // Задание 11
-      { task: "11", text: "ослаб..вать, реч..вой, сирен..вый", ok: true, why: "Во всех словах Е: ослабевать (ударный -ВА-, ослабеть), речевой и сиреневый (безударный -ев-)." },
-      { task: "11", text: "завистл..вый, устойч..вый, вкрадч..вый", ok: true, why: "Во всех словах И: суффиксы -ЛИВ- и -ЧИВ- всегда пишутся через И." },
+      { task: "11", text: "ослаб..вать, реч..вой, сирен..вый", ok: true, why: "Везде Е: ослабЕвать (ударный -ВА-, ослабеть), речЕвой и сиренЕвый (безударный -ев-)." },
+      { task: "11", text: "завистл..вый, устойч..вый, вкрадч..вый", ok: true, why: "Везде И: суффиксы -ЛИВ- и -ЧИВ- всегда пишутся с И." },
       { task: "11", text: "усидч..вый, затм..вать, навязч..вый", ok: false, why: "Разные буквы: усидчИвый (И), затмЕвать (Е, искл.), навязчИвый (И)." },
       { task: "11", text: "продл..вать, нищ..та, изд..лека", ok: false, why: "Разные буквы: продлЕвать (Е), нищЕта (Е), издАлека (А)." },
-      { task: "11", text: "ключ..вой, рул..вой, со..вый", ok: true, why: "Во всех словах Е: безударный суффикс -ЕВ- у прилагательных." },
-      { task: "11", text: "проповед..вать, совет..вать, бесед..вать", ok: true, why: "Во всех словах О: в 1-м лице -ую (проповедую, советую, беседую) -> -ова-." },
-      { task: "11", text: "ноч..вка, деш..вый, груш..вый", ok: false, why: "Разные буквы: ночЁвка (отглагольное), дешЁвый (корень), грушЕвый (безударный суффикс -ев-)." },
-      { task: "11", text: "горош..к, замоч..к, ореш..к", ok: true, why: "Во всех словах Е: в родительном падеже гласная выпадает (горошка, замочка, орешка)." },
-      { task: "11", text: "лимонч..к, перч..к, ключ..к", ok: true, why: "Во всех словах И: гласная не выпадает (лимончика, перчика, ключика)." },
-      { task: "11", text: "рубаш..нка, девч..нка, медвеж..нок", ok: true, why: "Во всех словах О: под ударением после шипящей в суффиксах существительных." },
+      { task: "11", text: "ключ..вой, рул..вой, со..вый", ok: true, why: "Везде Е: безударный суффикс -ЕВ- у прилагательных." },
+      { task: "11", text: "проповед..вать, совет..вать, бесед..вать", ok: true, why: "Везде О: в 1-м лице -ую (проповедую, советую, беседую)." },
+      { task: "11", text: "ноч..вка, деш..вый, груш..вый", ok: false, why: "Разные буквы: ночЁвка (отглагольное), дешЁвый (корень), грушЕвый (безударный -ев-)." },
+      { task: "11", text: "горош..к, замоч..к, ореш..к", ok: true, why: "Везде Е: гласная выпадает (нет горошка, замочка, орешка)." },
+      { task: "11", text: "лимонч..к, перч..к, ключ..к", ok: true, why: "Везде И: гласная не выпадает (лимончика, перчика, ключика)." },
+      { task: "11", text: "рубаш..нка, девч..нка, медвеж..нок", ok: true, why: "Везде О: под ударением после шипящей в суффиксах существительных." },
 
-      // Задание 12
-      { task: "12", text: "стел..щийся, (они) бор..тся", ok: true, why: "Оба слова I спр. (стелить - искл., бороться): стелЮщийся, борЮтся." },
-      { task: "12", text: "та..щий, (они) бре..тся", ok: true, why: "Оба слова I спр. (таять, брить - искл.): таЮщий, бреЮтся." },
-      { task: "12", text: "вид..мый, вывал..вший", ok: true, why: "Оба с И: видИмый (видеть - II спр. искл.), вывалИвший (перед -вш- гласная инфинитива вывалИть)." },
+      { task: "12", text: "стел..щийся, (они) бор..тся", ok: true, why: "Везде Ю: оба глагола I спр. (стелить - искл., бороться)." },
+      { task: "12", text: "та..щий, (они) бре..тся", ok: true, why: "Везде Ю: таять (I спр.) и брить (I спр., искл.)." },
+      { task: "12", text: "вид..мый, вывал..вший", ok: true, why: "Везде И: видИмый (видеть - II спр. искл.), вывалИвший (перед -вш- гласная инфинитива вывалИть)." },
       { task: "12", text: "слыш..щий, (они) шепч..тся", ok: false, why: "Разные буквы: слышАщий (II спр.), шепчУтся (I спр.)." },
       { task: "12", text: "завис..щий, (они) кол..тся", ok: false, why: "Разные буквы: зависЯщий (II спр. искл.), колЮтся (I спр.)." },
-      { task: "12", text: "держ..щий, (они) дыш..т", ok: true, why: "Оба слова II спр. (исключения): держАщий, дышАт." },
-      { task: "12", text: "гон..щий, (они) стро..т", ok: true, why: "Оба слова II спр.: гонЯщий, строЯт." },
-      { task: "12", text: "выгляд..шь, завис..шь", ok: true, why: "Оба слова II спр.: выглядИшь, зависИшь." },
-      { task: "12", text: "управля..мый, реша..мый", ok: true, why: "Оба слова I спр.: управляЕмый, решаЕмый." },
-      { task: "12", text: "терп..щий, (они) вид..т", ok: true, why: "Оба слова II спр. (исключения): терпЯщий, видЯт." }
+      { task: "12", text: "держ..щий, (они) дыш..т", ok: true, why: "Везде А: оба глагола II спр. (исключения)." },
+      { task: "12", text: "гон..щий, (они) стро..т", ok: true, why: "Везде Я: оба глагола II спр." },
+      { task: "12", text: "выгляд..шь, завис..шь", ok: true, why: "Везде И: оба глагола II спр." },
+      { task: "12", text: "управля..мый, реша..мый", ok: true, why: "Везде Е: оба глагола I спр." },
+      { task: "12", text: "терп..щий, (они) вид..т", ok: true, why: "Везде Я: оба глагола II спр. (исключения)." }
     ];
 
-    // 3. Н и НН (Задание 15)
     const N_BANK = [
       {
         text: "В стари(1)ой усадьбе, выстрое(2)ой из теса(3)ого камня, стоял кова(4)ый сундук, украше(5)ый резьбой.",
@@ -600,36 +987,15 @@
       {
         text: "Девушка была воспита(1)а в строгости, но её манеры были сдержа(2)ы и естестве(3)ы; она носила серебря(4)ые серьги и вяза(5)ый берет.",
         items: [
-          { n: "1", nn: false, why: "воспитаНа - краткое причастие (есть тв. п. / в строгости)." },
-          { n: "2", nn: true, why: "сдержаННы - краткое прилагательное (=каковы? сколько Н в полном, столько в кратком)." },
+          { n: "1", nn: false, why: "воспитаНа - краткое причастие." },
+          { n: "2", nn: true, why: "сдержаННы - краткое прилагательное (=каковы?)." },
           { n: "3", nn: true, why: "естествеННы - краткое прилагательное от 'естественный'." },
           { n: "4", nn: false, why: "серебряНые - суффикс -ян- (одна Н)." },
           { n: "5", nn: false, why: "вязаНый - от глагола несов. вида 'вязать' без зав. слов." }
         ]
-      },
-      {
-        text: "Избалова(1)ый вниманием поэт сидел в гости(2)ой у ками(3)ой решётки и перечитывал непрочита(4)ые страницы, исписа(5)ые мелким почерком.",
-        items: [
-          { n: "1", nn: true, why: "избаловаННый - на -ованный/-еванный (НН)." },
-          { n: "2", nn: false, why: "гостиНой - суффикс -ин- (одна Н)." },
-          { n: "3", nn: true, why: "камиННой - основа 'камин-' + суффикс -н-." },
-          { n: "4", nn: true, why: "непрочитаННые - от глагола сов. вида 'прочитать' (не- не влияет)." },
-          { n: "5", nn: true, why: "исписаННые - сов. вид + зависимое слово." }
-        ]
-      },
-      {
-        text: "Ю(1)ый художник написал картину: осен(2)ий лес, занесё(3)ый снегом, и лебеди(4)ая стая над со(5)ым озером.",
-        items: [
-          { n: "1", nn: false, why: "юНый - непроизводное прилагательное, всегда одна Н." },
-          { n: "2", nn: true, why: "осенНий - основа 'осен-' + суффикс -н-." },
-          { n: "3", nn: true, why: "занесёННый - сов. вид + зависимое слово 'снегом'." },
-          { n: "4", nn: false, why: "лебедиНая - суффикс -ин- (одна Н)." },
-          { n: "5", nn: true, why: "соННым - основа 'сон-' + суффикс -н-." }
-        ]
       }
     ];
 
-    // 4. ПУНКТУАЦИЯ (Задания 16-20)
     const PUNCT_BANK = [
       {
         task: "16-20",
@@ -677,28 +1043,6 @@
       },
       {
         task: "16-20",
-        text: "Подул сильный ветер (1) и (2) хотя солнце ещё светило (3) стало заметно холоднее (4) поэтому мы зашли (5) в дом.",
-        items: [
-          { n: "1", comma: true, why: "Граница частей ССП перед союзом И." },
-          { n: "2", comma: true, why: "Стык союзов И + ХОТЯ, дальше нет ТО/НО/ТАК - запятая ставится." },
-          { n: "3", comma: true, why: "Закрывает придаточное 'хотя солнце ещё светило'." },
-          { n: "4", comma: true, why: "Открывает придаточное следствия с союзом ПОЭТОМУ." },
-          { n: "5", comma: false, why: "Внутри простого предложения перед предлогом 'в дом' запятой нет." }
-        ]
-      },
-      {
-        task: "17-18",
-        text: "Незнакомец (1) по-видимому (2) знал этот город (3) и (4) никого не спрашивая (5) сразу повернул налево.",
-        items: [
-          { n: "1", comma: true, why: "Открывает вводное слово 'по-видимому'." },
-          { n: "2", comma: true, why: "Закрывает вводное слово 'по-видимому'." },
-          { n: "3", comma: false, why: "Однородные сказуемые 'знал и повернул' с одиночным союзом И." },
-          { n: "4", comma: true, why: "Открывает деепричастный оборот 'никого не спрашивая'." },
-          { n: "5", comma: true, why: "Закрывает деепричастный оборот." }
-        ]
-      },
-      {
-        task: "16-20",
         text: "Я уверен (1) что (2) если бы ты позвонил раньше (3) то мы успели бы на первый автобус (4) и (5) не опоздали.",
         items: [
           { n: "1", comma: true, why: "Открывает придаточное 'что...' после 'уверен'." },
@@ -729,77 +1073,253 @@
           { n: "4", comma: true, why: "Закрывает придаточное 'когда мы проверили списки'." },
           { n: "5", comma: true, why: "Открывает придаточное 'что не хватает двух человек'." }
         ]
-      },
-      {
-        task: "17-20",
-        text: "Прочитав письмо (1) он задумался (2) и (3) не говоря ни слова (4) подошёл к окну (5) выходившему в сад.",
-        items: [
-          { n: "1", comma: true, why: "Закрывает деепричастный оборот 'прочитав письмо'." },
-          { n: "2", comma: false, why: "Однородные сказуемые 'задумался и подошёл' без повтора союзов." },
-          { n: "3", comma: true, why: "Открывает деепричастный оборот 'не говоря ни слова'." },
-          { n: "4", comma: true, why: "Закрывает деепричастный оборот." },
-          { n: "5", comma: true, why: "Открывает причастный оборот после определяемого слова 'окну'." }
-        ]
-      },
-      {
-        task: "16-20",
-        text: "Он не только (1) прочитал книгу (2) но и (3) написал подробный отзыв (4) который (5) всем понравился.",
-        items: [
-          { n: "1", comma: false, why: "Внутри двойного союза 'не только... но и' здесь запятой нет." },
-          { n: "2", comma: true, why: "Перед второй частью двойного союза НО И запятая обязательна." },
-          { n: "3", comma: false, why: "Сразу после НО И запятая не ставится." },
-          { n: "4", comma: true, why: "Открывает придаточное определительное со словом 'который'." },
-          { n: "5", comma: false, why: "Между подлежащим 'который' и сказуемым 'понравился' запятой нет." }
-        ]
       }
     ];
 
-    // ---------- СОСТОЯНИЕ И АВТООБНОВЛЕНИЕ ----------
-    const REFRESH_MINUTES = 10;
-    let externalTasks = [];
-    let nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+    // ---------- АЧИВКИ ----------
+    const ACHIEVEMENTS = [
+      { id: "first", icon: "🚀", title: "Первый шаг", desc: "Реши 1 любое задание", check: s => s.total >= 1 },
+      { id: "first_ok", icon: "✅", title: "Без промахов", desc: "Дай 1 идеальный ответ", check: s => s.perfect >= 1 },
+      { id: "streak3", icon: "🔥", title: "Разогрев", desc: "Серия из 3 точных ответов", check: s => s.bestStreak >= 3 },
+      { id: "streak10", icon: "⚡", title: "Машина Статграда", desc: "Серия из 10 точных ответов", check: s => s.bestStreak >= 10 },
+      { id: "ten", icon: "📚", title: "Десятка", desc: "Реши 10 заданий", check: s => s.total >= 10 },
+      { id: "fifty", icon: "🏆", title: "Полтинник", desc: "Реши 50 заданий", check: s => s.total >= 50 },
+      { id: "norms5", icon: "🎯", title: "Мастер ударений", desc: "5 точных в №4", check: s => (s.byCat.norms || 0) >= 5 },
+      { id: "ortho5", icon: "🔤", title: "Орфограф", desc: "5 точных в №9-12", check: s => (s.byCat.ortho || 0) >= 5 },
+      { id: "nn5", icon: "🧩", title: "Король Н и НН", desc: "5 точных в №15", check: s => (s.byCat.n_nn || 0) >= 5 },
+      { id: "punct5", icon: "✍️", title: "Пунктуатор", desc: "5 точных в №16-20", check: s => (s.byCat.punct || 0) >= 5 }
+    ];
 
+    // ---------- ОБОИ ----------
+    const WALL_PRESETS = [
+      { id: "dark", name: "Темный", bg: "#0f1115" },
+      { id: "aurora", name: "Аврора", bg: "radial-gradient(circle at 20% 20%, #3b82f6 0%, transparent 45%), radial-gradient(circle at 80% 30%, #8b5cf6 0%, transparent 42%), radial-gradient(circle at 50% 85%, #06b6d4 0%, transparent 48%), #090b12" },
+      { id: "sunset", name: "Закат", bg: "linear-gradient(135deg, #1b1026 0%, #6b2152 45%, #c2410c 100%)" },
+      { id: "ocean", name: "Океан", bg: "linear-gradient(160deg, #071929 0%, #0c4a6e 50%, #0d9488 100%)" },
+      { id: "forest", name: "Лес", bg: "radial-gradient(circle at 75% 20%, #10b981 0%, transparent 40%), linear-gradient(145deg, #061510 0%, #0f2920 100%)" }
+    ];
+
+    // ---------- ХРАНИЛИЩЕ И АККАУНТЫ ----------
+    const META_KEY = "ege_app_meta_v2";
+    const REFRESH_MS = 10 * 60 * 1000;
+
+    function defaultUserData() {
+      return {
+        stats: { total: 0, perfect: 0, streak: 0, bestStreak: 0, byCat: { norms: 0, ortho: 0, n_nn: 0, punct: 0 } },
+        achievements: [],
+        settings: {
+          liquidGlass: true,
+          glassBlur: 18,
+          glassAlpha: 55,
+          accent: "#5b8cff",
+          wallType: "preset",
+          wallPreset: "aurora",
+          wallUrl: "",
+          wallData: ""
+        }
+      };
+    }
+
+    function loadMeta() {
+      try {
+        const m = JSON.parse(localStorage.getItem(META_KEY));
+        if (m && Array.isArray(m.accounts) && m.accounts.length) return m;
+      } catch {}
+      const m = {
+        currentAccountId: "guest",
+        nextRefreshAt: Date.now() + REFRESH_MS,
+        accounts: [{ id: "guest", name: "Гость", pass: "" }]
+      };
+      localStorage.setItem(META_KEY, JSON.stringify(m));
+      return m;
+    }
+
+    let meta = loadMeta();
+    let userData = loadUserData(meta.currentAccountId);
+
+    function saveMeta() {
+      localStorage.setItem(META_KEY, JSON.stringify(meta));
+    }
+
+    function loadUserData(id) {
+      const def = defaultUserData();
+      try {
+        const raw = JSON.parse(localStorage.getItem("ege_data_v2_" + id));
+        if (!raw) return def;
+        return {
+          stats: { ...def.stats, ...(raw.stats || {}), byCat: { ...def.stats.byCat, ...((raw.stats && raw.stats.byCat) || {}) } },
+          achievements: Array.isArray(raw.achievements) ? raw.achievements : [],
+          settings: { ...def.settings, ...(raw.settings || {}) }
+        };
+      } catch {
+        return def;
+      }
+    }
+
+    function saveUserData() {
+      try {
+        localStorage.setItem("ege_data_v2_" + meta.currentAccountId, JSON.stringify(userData));
+      } catch {
+        showToast("Не удалось сохранить данные (возможно, слишком большие обои).");
+      }
+    }
+
+    function applySettings() {
+      const s = userData.settings;
+      document.body.classList.toggle("liquid-glass", !!s.liquidGlass);
+      document.documentElement.style.setProperty("--glass-blur", s.glassBlur + "px");
+      document.documentElement.style.setProperty("--glass-alpha", (s.glassAlpha / 100).toFixed(2));
+      document.documentElement.style.setProperty("--accent", s.accent || "#5b8cff");
+
+      const wl = document.getElementById("wallpaperLayer");
+      if (s.wallType === "data" && s.wallData) {
+        wl.style.background = `url("${s.wallData}") center/cover no-repeat`;
+      } else if (s.wallType === "url" && s.wallUrl) {
+        wl.style.background = `url("${s.wallUrl}") center/cover no-repeat`;
+      } else {
+        const p = WALL_PRESETS.find(x => x.id === s.wallPreset) || WALL_PRESETS[0];
+        wl.style.background = p.bg;
+      }
+
+      document.getElementById("glassToggle").checked = !!s.liquidGlass;
+      document.getElementById("blurRange").value = s.glassBlur;
+      document.getElementById("blurVal").textContent = s.glassBlur;
+      document.getElementById("alphaRange").value = s.glassAlpha;
+      document.getElementById("alphaVal").textContent = s.glassAlpha;
+      document.getElementById("accentPicker").value = s.accent || "#5b8cff";
+      renderPresets();
+    }
+
+    function renderStats() {
+      const st = userData.stats;
+      document.getElementById("statTotal").textContent = st.total;
+      document.getElementById("statPerfect").textContent = st.perfect;
+      const pct = st.total ? Math.round((st.perfect / st.total) * 100) : 0;
+      document.getElementById("statAcc").textContent = pct + "%";
+      document.getElementById("statStreak").textContent = st.streak;
+      document.getElementById("statBest").textContent = st.bestStreak;
+      document.getElementById("achCountTop").textContent = userData.achievements.length;
+      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
+      document.getElementById("currentAccName").textContent = acc ? acc.name : "Гость";
+    }
+
+    function checkAchievements() {
+      let unlockedAny = false;
+      for (const a of ACHIEVEMENTS) {
+        if (!userData.achievements.includes(a.id) && a.check(userData.stats)) {
+          userData.achievements.push(a.id);
+          unlockedAny = true;
+          showToast(`${a.icon} Ачивка открыта: ${a.title}!`);
+        }
+      }
+      if (unlockedAny) {
+        saveUserData();
+        renderAchievements();
+      }
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById("achGrid");
+      grid.innerHTML = ACHIEVEMENTS.map(a => {
+        const ok = userData.achievements.includes(a.id);
+        return `
+          <div class="ach-card ${ok ? "unlocked" : ""}">
+            <div class="ach-icon">${a.icon}</div>
+            <div>
+              <div class="ach-title">${escHtml(a.title)}</div>
+              <div class="ach-desc">${escHtml(a.desc)}</div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById("presetGrid");
+      grid.innerHTML = "";
+      WALL_PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.className = "preset-btn" + (userData.settings.wallType === "preset" && userData.settings.wallPreset === p.id ? " active" : "");
+        btn.style.background = p.bg;
+        btn.textContent = p.name;
+        btn.onclick = () => {
+          userData.settings.wallType = "preset";
+          userData.settings.wallPreset = p.id;
+          saveUserData();
+          applySettings();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderAccounts() {
+      const list = document.getElementById("accList");
+      list.innerHTML = "";
+      meta.accounts.forEach(acc => {
+        const row = document.createElement("div");
+        row.className = "acc-item" + (acc.id === meta.currentAccountId ? " current" : "");
+        row.innerHTML = `
+          <div><strong>${escHtml(acc.name)}</strong>${acc.id === meta.currentAccountId ? " <span class='small-muted'>(текущий)</span>" : ""}</div>
+          <div>
+            ${acc.id !== meta.currentAccountId ? `<button class="btn btn-secondary" style="padding:6px 12px;font-size:0.82rem;">Войти</button>` : ""}
+          </div>
+        `;
+        const b = row.querySelector("button");
+        if (b) {
+          b.onclick = () => {
+            if (acc.pass) {
+              const p = prompt(`Пароль для профиля ${acc.name}:`);
+              if (p !== acc.pass) {
+                showToast("Неверный пароль.");
+                return;
+              }
+            }
+            meta.currentAccountId = acc.id;
+            saveMeta();
+            userData = loadUserData(acc.id);
+            applySettings();
+            renderStats();
+            renderAchievements();
+            renderAccounts();
+            showToast(`Вход выполнен: ${acc.name}`);
+          };
+        }
+        list.appendChild(row);
+      });
+    }
+
+    // ---------- СОСТОЯНИЕ ИГРЫ И АВТООБНОВЛЕНИЕ ----------
+    let externalTasks = [];
     const state = {
       cat: "all",
       current: null,
       selected: new Set(),
       checked: false,
-      recentKeys: [],
-      stats: JSON.parse(localStorage.getItem("ege_stats_v1") || '{"total":0,"perfect":0}')
+      recentKeys: []
     };
 
-    function saveStats() {
-      localStorage.setItem("ege_stats_v1", JSON.stringify(state.stats));
-      document.getElementById("statTotal").textContent = state.stats.total;
-      document.getElementById("statPerfect").textContent = state.stats.perfect;
-      const pct = state.stats.total ? Math.round((state.stats.perfect / state.stats.total) * 100) : 0;
-      document.getElementById("statAcc").textContent = pct + "%";
-    }
-
-    async function loadExternalTasks() {
+    async function loadExternalTasks(forceResetTimer = false) {
       try {
         const res = await fetch(`./tasks.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("tasks.json не найден");
         const data = await res.json();
         if (Array.isArray(data.tasks) && data.tasks.length > 0) {
           const seen = new Set(externalTasks.map(t => t.sentence || t.question));
-          let added = 0;
           for (const task of data.tasks) {
-            // Строго только задания с 5 вариантами ответа
             if (!Array.isArray(task.options) || task.options.length !== 5) continue;
             const key = task.sentence || task.question;
             if (!seen.has(key)) {
               externalTasks.push(task);
               seen.add(key);
-              added++;
             }
           }
-          console.log(`Добавлено новых: ${added}. Всего внешних: ${externalTasks.length}`);
         }
       } catch (err) {
         console.warn("Работаем от встроенной базы:", err.message);
       } finally {
-        nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+        if (forceResetTimer || !meta.nextRefreshAt || meta.nextRefreshAt <= Date.now()) {
+          meta.nextRefreshAt = Date.now() + REFRESH_MS;
+          saveMeta();
+        }
       }
     }
 
@@ -807,21 +1327,19 @@
     function makeStressQuestion() {
       const picked = pickRandom(STRESS_BANK, 5);
       const correctCount = randInt(2, 4);
-      const flags = shuffle([
-        ...Array(correctCount).fill(true),
-        ...Array(5 - correctCount).fill(false)
-      ]);
+      const flags = shuffle([...Array(correctCount).fill(true), ...Array(5 - correctCount).fill(false)]);
       const options = picked.map((item, idx) => {
         const isCorrect = flags[idx];
         return {
           label: isCorrect ? item.ok : item.bad,
           isCorrect,
           explain: isCorrect
-            ? `Верно: ${item.ok}. ${item.why}`
-            : `Ошибка: было "${item.bad}", а правильно "${item.ok}". ${item.why}`
+            ? `Верно: "${item.ok}". ${item.why}`
+            : `Ошибка: было "${item.bad}", правильно "${item.ok}". ${item.why}`
         };
       });
       return {
+        cat: "norms",
         task: "Задание 4",
         topic: "Ударения (множественный выбор)",
         question: "Укажите ВСЕ варианты ответов, в которых ВЕРНО выделена буква, обозначающая ударный гласный звук:",
@@ -835,13 +1353,10 @@
       const positives = shuffle(ORTHO_ROWS.filter(r => r.ok));
       const negatives = shuffle(ORTHO_ROWS.filter(r => !r.ok));
       const posCount = randInt(2, 3);
-      const negCount = 5 - posCount;
-      const chosen = shuffle([
-        ...positives.slice(0, posCount),
-        ...negatives.slice(0, negCount)
-      ]);
+      const chosen = shuffle([...positives.slice(0, posCount), ...negatives.slice(0, 5 - posCount)]);
       const tasksSet = [...new Set(chosen.map(c => c.task))].sort();
       return {
+        cat: "ortho",
         task: tasksSet.length === 1 ? "Задание " + tasksSet[0] : "Задания " + tasksSet.join(", "),
         topic: "Орфография (одна и та же буква)",
         question: "Укажите ВСЕ варианты ответов, в которых во всех словах одного ряда пропущена одна и та же буква:",
@@ -857,34 +1372,30 @@
 
     function makeNNQuestion() {
       const candidates = N_BANK.filter(item => !state.recentKeys.includes("nn_" + item.text));
-      const pool = candidates.length ? candidates : N_BANK;
-      const chosen = pickRandom(pool, 1)[0];
+      const chosen = pickRandom(candidates.length ? candidates : N_BANK, 1)[0];
       const askNN = Math.random() < 0.5;
       return {
+        cat: "n_nn",
         task: "Задание 15",
         topic: askNN ? "Правописание НН" : "Правописание одной Н",
         question: askNN
           ? "Укажите ВСЕ цифры, на месте которых пишется НН:"
           : "Укажите ВСЕ цифры, на месте которых пишется ОДНА буква Н:",
         sentence: chosen.text,
-        options: chosen.items.map(it => {
-          const isCorrect = askNN ? it.nn : !it.nn;
-          const expected = it.nn ? "НН" : "одна Н";
-          return {
-            label: `Цифра ${it.n}`,
-            isCorrect,
-            explain: `На месте (${it.n}) пишется ${expected}: ${it.why}`
-          };
-        }),
+        options: chosen.items.map(it => ({
+          label: `Цифра ${it.n}`,
+          isCorrect: askNN ? it.nn : !it.nn,
+          explain: `На месте (${it.n}) пишется ${it.nn ? "НН" : "одна Н"}: ${it.why}`
+        })),
         key: "nn_" + chosen.text
       };
     }
 
     function makePunctQuestion() {
       const candidates = PUNCT_BANK.filter(item => !state.recentKeys.includes("pt_" + item.text));
-      const pool = candidates.length ? candidates : PUNCT_BANK;
-      const chosen = pickRandom(pool, 1)[0];
+      const chosen = pickRandom(candidates.length ? candidates : PUNCT_BANK, 1)[0];
       return {
+        cat: "punct",
         task: "Задания " + chosen.task,
         topic: "Пунктуация (множественный выбор)",
         question: "Укажите ВСЕ цифры, на месте которых в предложении должны стоять запятые:",
@@ -901,12 +1412,12 @@
     function generateQuestion() {
       const extPool = externalTasks.filter(t =>
         (state.cat === "all" || t.category === state.cat) &&
-        Array.isArray(t.options) &&
-        t.options.length === 5
+        Array.isArray(t.options) && t.options.length === 5
       );
       if (extPool.length > 0 && Math.random() < 0.5) {
         const chosen = shuffle(extPool)[0];
         state.current = {
+          cat: chosen.category || "norms",
           task: chosen.task || "Внешнее задание",
           topic: chosen.source ? `Источник: ${chosen.source}` : "Свежее задание",
           question: chosen.question,
@@ -914,33 +1425,21 @@
           options: shuffle(chosen.options),
           key: "ext_" + (chosen.id || chosen.question.slice(0, 30))
         };
-        state.selected = new Set();
-        state.checked = false;
-        renderQuestion();
-        return;
+      } else {
+        const generators = { norms: makeStressQuestion, ortho: makeOrthoQuestion, n_nn: makeNNQuestion, punct: makePunctQuestion };
+        const cat = state.cat === "all" ? pickRandom(Object.keys(generators), 1)[0] : state.cat;
+        const q = generators[cat]();
+        state.recentKeys.push(q.key);
+        if (state.recentKeys.length > 6) state.recentKeys.shift();
+        state.current = q;
       }
 
-      const generators = {
-        norms: makeStressQuestion,
-        ortho: makeOrthoQuestion,
-        n_nn: makeNNQuestion,
-        punct: makePunctQuestion
-      };
-      const cat = state.cat === "all"
-        ? pickRandom(Object.keys(generators), 1)[0]
-        : state.cat;
-
-      const q = generators[cat]();
-      state.recentKeys.push(q.key);
-      if (state.recentKeys.length > 6) state.recentKeys.shift();
-
-      state.current = q;
       state.selected = new Set();
       state.checked = false;
       renderQuestion();
     }
 
-    // ---------- ОТРИСОВКА ----------
+    // ---------- ОТРИСОВКА ВОПРОСА ----------
     function renderQuestion() {
       const q = state.current;
       document.getElementById("taskBadge").textContent = q.task;
@@ -991,11 +1490,11 @@
           const prefix = opt.isCorrect && isSel
             ? "Верно отмечено."
             : !opt.isCorrect && isSel
-              ? "Лишний ответ."
+              ? "Лишний выбор."
               : opt.isCorrect && !isSel
                 ? "Пропущен верный ответ."
                 : "Верно не отмечено.";
-          ex.innerHTML = `<strong>${prefix}</strong> ${opt.explain}`;
+          ex.innerHTML = `<strong>${prefix}</strong> ${escHtml(opt.explain)}`;
           body.appendChild(ex);
         }
 
@@ -1005,7 +1504,12 @@
 
         btn.appendChild(box);
         btn.appendChild(body);
-        btn.addEventListener("click", () => toggleOption(idx));
+        btn.addEventListener("click", () => {
+          if (state.checked) return;
+          if (state.selected.has(idx)) state.selected.delete(idx);
+          else state.selected.add(idx);
+          renderQuestion();
+        });
         optsEl.appendChild(btn);
       });
 
@@ -1025,51 +1529,50 @@
       }
     }
 
-    function toggleOption(idx) {
-      if (state.checked) return;
-      if (state.selected.has(idx)) {
-        state.selected.delete(idx);
-      } else {
-        state.selected.add(idx);
-      }
-      renderQuestion();
-    }
-
     function checkAnswer() {
       if (state.checked || state.selected.size === 0) return;
       state.checked = true;
 
       const isPerfect = state.current.options.every((opt, idx) => opt.isCorrect === state.selected.has(idx));
-      state.stats.total += 1;
-      if (isPerfect) state.stats.perfect += 1;
-      saveStats();
+      const st = userData.stats;
+      st.total += 1;
+      if (isPerfect) {
+        st.perfect += 1;
+        st.streak += 1;
+        if (st.streak > st.bestStreak) st.bestStreak = st.streak;
+        st.byCat[state.current.cat] = (st.byCat[state.current.cat] || 0) + 1;
+      } else {
+        st.streak = 0;
+      }
+      saveUserData();
+      checkAchievements();
+      renderStats();
       renderQuestion();
     }
 
     function renderFeedback() {
       const fb = document.getElementById("feedback");
       const mistakes = [];
-
       state.current.options.forEach((opt, idx) => {
         const isSel = state.selected.has(idx);
         if (!opt.isCorrect && isSel) {
-          mistakes.push(`<li><strong>Лишний выбор (${opt.label}):</strong> ${opt.explain}</li>`);
+          mistakes.push(`<li><strong>Лишний выбор (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain)}</li>`);
         } else if (opt.isCorrect && !isSel) {
-          mistakes.push(`<li><strong>Пропущено (${opt.label}):</strong> ${opt.explain}</li>`);
+          mistakes.push(`<li><strong>Пропущено (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain)}</li>`);
         }
       });
 
       fb.style.display = "block";
       if (mistakes.length === 0) {
         fb.className = "feedback perfect";
-        fb.innerHTML = "<h3>Идеально! +1 балл (полное совпадение)</h3>Все варианты выбраны правильно. Ниже можешь глянуть короткие пояснения по каждому пункту.";
+        fb.innerHTML = "<h3>Идеально! +1 балл (полное совпадение)</h3>Все варианты выбраны правильно. Под каждым пунктом выше можешь глянуть подробный разбор.";
       } else {
         fb.className = "feedback errors";
-        fb.innerHTML = `<h3>Есть ошибки (${mistakes.length})</h3><div>Как в ЕГЭ, балл ставится только при полном совпадении. Разбор твоих промахов:</div><ul class="mistake-list">${mistakes.join("")}</ul>`;
+        fb.innerHTML = `<h3>Есть ошибки (${mistakes.length})</h3><div>В ЕГЭ балл дается только за полное совпадение. Подробный разбор:</div><ul class="mistake-list">${mistakes.join("")}</ul>`;
       }
     }
 
-    // ---------- СОБЫТИЯ ----------
+    // ---------- СОБЫТИЯ И МОДАЛКИ ----------
     document.getElementById("filters").addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
@@ -1082,25 +1585,186 @@
     document.getElementById("checkBtn").addEventListener("click", checkAnswer);
     document.getElementById("nextBtn").addEventListener("click", generateQuestion);
     document.getElementById("resetBtn").addEventListener("click", () => {
-      state.stats = { total: 0, perfect: 0 };
-      saveStats();
+      if (!confirm("Точно сбросить статистику для текущего аккаунта?")) return;
+      userData.stats = defaultUserData().stats;
+      saveUserData();
+      renderStats();
+      showToast("Статистика сброшена");
     });
 
-    // Таймер обновления tasks.json
+    // Открытие/закрытие модалок
+    document.getElementById("openAchBtn").onclick = () => {
+      renderAchievements();
+      document.getElementById("achModal").classList.add("open");
+    };
+    document.getElementById("openAccBtn").onclick = () => {
+      renderAccounts();
+      document.getElementById("accModal").classList.add("open");
+    };
+    document.getElementById("openSettingsBtn").onclick = () => {
+      document.getElementById("settingsModal").classList.add("open");
+    };
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove("open");
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bg => {
+      bg.onclick = e => { if (e.target === bg) bg.classList.remove("open"); };
+    });
+
+    // Создание аккаунта
+    document.getElementById("createAccBtn").onclick = () => {
+      const name = document.getElementById("newAccName").value.trim();
+      const pass = document.getElementById("newAccPass").value;
+      if (!name) return showToast("Введи никнейм.");
+      const existing = meta.accounts.find(a => a.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        if (existing.pass && existing.pass !== pass) return showToast("Неверный пароль.");
+        meta.currentAccountId = existing.id;
+      } else {
+        const id = "u_" + Date.now();
+        meta.accounts.push({ id, name, pass });
+        meta.currentAccountId = id;
+      }
+      saveMeta();
+      userData = loadUserData(meta.currentAccountId);
+      document.getElementById("newAccName").value = "";
+      document.getElementById("newAccPass").value = "";
+      applySettings();
+      renderStats();
+      renderAchievements();
+      renderAccounts();
+      showToast(`Активный профиль: ${name}`);
+    };
+
+    // Экспорт / импорт кода синхронизации
+    document.getElementById("exportSyncBtn").onclick = async () => {
+      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
+      const payload = { version: 2, account: acc, data: userData };
+      const code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      document.getElementById("syncCodeArea").value = code;
+      try {
+        await navigator.clipboard.writeText(code);
+        showToast("Код синхронизации скопирован!");
+      } catch {
+        showToast("Код готов в поле - скопируй вручную.");
+      }
+    };
+
+    document.getElementById("importSyncBtn").onclick = () => {
+      const raw = document.getElementById("syncCodeArea").value.trim();
+      if (!raw) return showToast("Вставь код синхронизации.");
+      try {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        if (!parsed || !parsed.data) throw new Error("bad format");
+        userData = {
+          ...defaultUserData(),
+          ...parsed.data,
+          stats: { ...defaultUserData().stats, ...(parsed.data.stats || {}) },
+          settings: { ...defaultUserData().settings, ...(parsed.data.settings || {}) }
+        };
+        saveUserData();
+        applySettings();
+        renderStats();
+        renderAchievements();
+        showToast("Данные и ачивки успешно синхронизированы!");
+      } catch {
+        showToast("Ошибка: неверный код синхронизации.");
+      }
+    };
+
+    document.getElementById("downloadBackupBtn").onclick = () => {
+      const acc = meta.accounts.find(a => a.id === meta.currentAccountId);
+      const blob = new Blob([JSON.stringify({ account: acc, data: userData }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ege_backup_${(acc ? acc.name : "guest")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // Настройки
+    document.getElementById("glassToggle").onchange = e => {
+      userData.settings.liquidGlass = e.target.checked;
+      saveUserData();
+      applySettings();
+    };
+    document.getElementById("blurRange").oninput = e => {
+      userData.settings.glassBlur = Number(e.target.value);
+      document.getElementById("blurVal").textContent = e.target.value;
+      saveUserData();
+      applySettings();
+    };
+    document.getElementById("alphaRange").oninput = e => {
+      userData.settings.glassAlpha = Number(e.target.value);
+      document.getElementById("alphaVal").textContent = e.target.value;
+      saveUserData();
+      applySettings();
+    };
+    document.getElementById("accentPicker").oninput = e => {
+      userData.settings.accent = e.target.value;
+      saveUserData();
+      applySettings();
+    };
+    document.getElementById("applyWallUrlBtn").onclick = () => {
+      const url = document.getElementById("wallUrlInput").value.trim();
+      if (!url) return;
+      userData.settings.wallType = "url";
+      userData.settings.wallUrl = url;
+      saveUserData();
+      applySettings();
+      showToast("Обои применены!");
+    };
+    document.getElementById("wallFileInput").onchange = e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2.2 * 1024 * 1024) {
+        showToast("Файл больше 2 МБ, выбери картинку поменьше.");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        userData.settings.wallType = "data";
+        userData.settings.wallData = reader.result;
+        saveUserData();
+        applySettings();
+        showToast("Обои загружены!");
+      };
+      reader.readAsDataURL(file);
+    };
+    document.getElementById("clearWallBtn").onclick = () => {
+      userData.settings.wallType = "preset";
+      userData.settings.wallPreset = "dark";
+      userData.settings.wallUrl = "";
+      userData.settings.wallData = "";
+      saveUserData();
+      applySettings();
+    };
+
+    // ---------- ПОСТОЯННЫЙ ТАЙМЕР (НЕ СБРАСЫВАЕТСЯ ПРИ F5) ----------
     const timerPill = document.getElementById("refreshTimer");
-    setInterval(() => {
-      const left = Math.max(0, Math.floor((nextRefreshAt - Date.now()) / 1000));
+    function tickTimer() {
+      if (!meta.nextRefreshAt) {
+        meta.nextRefreshAt = Date.now() + REFRESH_MS;
+        saveMeta();
+      }
+      const left = Math.max(0, Math.floor((meta.nextRefreshAt - Date.now()) / 1000));
       const m = String(Math.floor(left / 60)).padStart(2, "0");
       const s = String(left % 60).padStart(2, "0");
       timerPill.innerHTML = `Обновление: <strong>${m}:${s}</strong>`;
       if (left === 0) {
-        loadExternalTasks();
+        loadExternalTasks(true);
       }
-    }, 1000);
+    }
+    setInterval(tickTimer, 1000);
 
-    saveStats();
+    // ---------- СТАРТ ----------
+    applySettings();
+    renderStats();
+    renderAchievements();
+    tickTimer();
     generateQuestion();
-    loadExternalTasks();
+    loadExternalTasks(false);
   </script>
 </body>
 </html>
