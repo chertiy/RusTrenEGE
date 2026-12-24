@@ -524,12 +524,6 @@
       color: #ffd89b;
     }
 
-    .banner.ok {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-      color: #b7f7cf;
-    }
-
     .divider-text {
       display: flex;
       align-items: center;
@@ -970,17 +964,15 @@
 
   <script type="module">
     // ================================================================
-    // СЮДА ВСТАВЬ КОНФИГ ИЗ ТВОЕГО ПРОЕКТА FIREBASE
-    // (Project Settings -> General -> Your apps -> Web app -> firebaseConfig)
-    // Пока здесь стоят заглушки, сайт работает локально без ошибок.
+    // ТВОЙ КОНФИГ FIREBASE (уже вставлен)
     // ================================================================
     const FIREBASE_CONFIG = {
-      apiKey: "ВСТАВЬ_СЮДА_apiKey",
-      authDomain: "ТВОЙ_ПРОЕКТ.firebaseapp.com",
-      projectId: "ТВОЙ_ПРОЕКТ",
-      storageBucket: "ТВОЙ_ПРОЕКТ.firebasestorage.app",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:000000000000"
+      apiKey: "AIzaSyBRVohzW8za60XYfb8VT5QzOHvxygU_Xb8",
+      authDomain: "egetrenruss.firebaseapp.com",
+      projectId: "egetrenruss",
+      storageBucket: "egetrenruss.firebasestorage.app",
+      messagingSenderId: "1066329347128",
+      appId: "1:1066329347128:web:32d612adff009c955d82cd"
     };
     const FIREBASE_SDK_VERSION = "10.14.1";
 
@@ -1217,6 +1209,26 @@
           { n: "4", nn: false, why: "серебряНые - суффикс -ян- (одна Н)." },
           { n: "5", nn: false, why: "вязаНый - от глагола несов. вида 'вязать' без зав. слов." }
         ]
+      },
+      {
+        text: "Избалова(1)ый вниманием поэт сидел в гости(2)ой у ками(3)ой решётки и перечитывал непрочита(4)ые страницы, исписа(5)ые мелким почерком.",
+        items: [
+          { n: "1", nn: true, why: "избаловаННый - на -ованный/-еванный (НН)." },
+          { n: "2", nn: false, why: "гостиНой - суффикс -ин- (одна Н)." },
+          { n: "3", nn: true, why: "камиННой - основа 'камин-' + суффикс -н-." },
+          { n: "4", nn: true, why: "непрочитаННые - от глагола сов. вида 'прочитать' (не- не влияет)." },
+          { n: "5", nn: true, why: "исписаННые - сов. вид + зависимое слово." }
+        ]
+      },
+      {
+        text: "Ю(1)ый художник написал картину: осен(2)ий лес, занесё(3)ый снегом, и лебеди(4)ая стая над со(5)ым озером.",
+        items: [
+          { n: "1", nn: false, why: "юНый - непроизводное прилагательное, всегда одна Н." },
+          { n: "2", nn: true, why: "осенНий - основа 'осен-' + суффикс -н-." },
+          { n: "3", nn: true, why: "занесёННый - сов. вид + зависимое слово 'снегом'." },
+          { n: "4", nn: false, why: "лебедиНая - суффикс -ин- (одна Н)." },
+          { n: "5", nn: true, why: "соННым - основа 'сон-' + суффикс -н-." }
+        ]
       }
     ];
 
@@ -1267,6 +1279,28 @@
       },
       {
         task: "16-20",
+        text: "Подул сильный ветер (1) и (2) хотя солнце ещё светило (3) стало заметно холоднее (4) поэтому мы зашли (5) в дом.",
+        items: [
+          { n: "1", comma: true, why: "Граница частей ССП перед союзом И." },
+          { n: "2", comma: true, why: "Стык союзов И + ХОТЯ, дальше нет ТО/НО/ТАК - запятая ставится." },
+          { n: "3", comma: true, why: "Закрывает придаточное 'хотя солнце ещё светило'." },
+          { n: "4", comma: true, why: "Открывает придаточное следствия с союзом ПОЭТОМУ." },
+          { n: "5", comma: false, why: "Внутри простого предложения перед предлогом 'в дом' запятой нет." }
+        ]
+      },
+      {
+        task: "17-18",
+        text: "Незнакомец (1) по-видимому (2) знал этот город (3) и (4) никого не спрашивая (5) сразу повернул налево.",
+        items: [
+          { n: "1", comma: true, why: "Открывает вводное слово 'по-видимому'." },
+          { n: "2", comma: true, why: "Закрывает вводное слово 'по-видимому'." },
+          { n: "3", comma: false, why: "Однородные сказуемые 'знал и повернул' с одиночным союзом И." },
+          { n: "4", comma: true, why: "Открывает деепричастный оборот 'никого не спрашивая'." },
+          { n: "5", comma: true, why: "Закрывает деепричастный оборот." }
+        ]
+      },
+      {
+        task: "16-20",
         text: "Я уверен (1) что (2) если бы ты позвонил раньше (3) то мы успели бы на первый автобус (4) и (5) не опоздали.",
         items: [
           { n: "1", comma: true, why: "Открывает придаточное 'что...' после 'уверен'." },
@@ -1296,6 +1330,28 @@
           { n: "3", comma: true, why: "Стык союзов НО + КОГДА без ТО/НО/ТАК дальше -> запятая ставится." },
           { n: "4", comma: true, why: "Закрывает придаточное 'когда мы проверили списки'." },
           { n: "5", comma: true, why: "Открывает придаточное 'что не хватает двух человек'." }
+        ]
+      },
+      {
+        task: "17-20",
+        text: "Прочитав письмо (1) он задумался (2) и (3) не говоря ни слова (4) подошёл к окну (5) выходившему в сад.",
+        items: [
+          { n: "1", comma: true, why: "Закрывает деепричастный оборот 'прочитав письмо'." },
+          { n: "2", comma: false, why: "Однородные сказуемые 'задумался и подошёл' без повтора союзов." },
+          { n: "3", comma: true, why: "Открывает деепричастный оборот 'не говоря ни слова'." },
+          { n: "4", comma: true, why: "Закрывает деепричастный оборот." },
+          { n: "5", comma: true, why: "Открывает причастный оборот после определяемого слова 'окну'." }
+        ]
+      },
+      {
+        task: "16-20",
+        text: "Он не только (1) прочитал книгу (2) но и (3) написал подробный отзыв (4) который (5) всем понравился.",
+        items: [
+          { n: "1", comma: false, why: "Внутри двойного союза 'не только... но и' здесь запятой нет." },
+          { n: "2", comma: true, why: "Перед второй частью двойного союза НО И запятая обязательна." },
+          { n: "3", comma: false, why: "Сразу после НО И запятая не ставится." },
+          { n: "4", comma: true, why: "Открывает придаточное определительное со словом 'который'." },
+          { n: "5", comma: false, why: "Между подлежащим 'который' и сказуемым 'понравился' запятой нет." }
         ]
       }
     ];
@@ -1724,7 +1780,6 @@
       const { doc, getDoc, onSnapshot } = fb.mods;
       const ref = doc(fb.db, "users", user.uid);
 
-      // Сначала мгновенно показываем кэш с этого устройства, если есть
       const cached = loadCloudCache(user.uid);
       if (cached) {
         userData = cached;
@@ -1737,7 +1792,6 @@
       try {
         const snap = await getDoc(ref);
         if (!snap.exists()) {
-          // Новый облачный профиль - заливаем текущий локальный прогресс
           await pushToCloud(false);
           showToast("Профиль создан, локальный прогресс перенесен в облако!");
         } else {
@@ -2091,7 +2145,7 @@
               : opt.isCorrect && !isSel
                 ? "Пропущен верный ответ."
                 : "Верно не отмечено.";
-          ex.innerHTML = `<strong>${prefix}</strong> ${escHtml(opt.explain)}`;
+          ex.innerHTML = `<strong>${prefix}</strong> ${escHtml(opt.explain || "")}`;
           body.appendChild(ex);
         }
 
@@ -2112,13 +2166,13 @@
 
       const checkBtn = document.getElementById("checkBtn");
       const nextBtn = document.getElementById("nextBtn");
-      const fb = document.getElementById("feedback");
+      const fbBox = document.getElementById("feedback");
 
       if (!state.checked) {
         checkBtn.style.display = "inline-block";
         checkBtn.disabled = state.selected.size === 0;
         nextBtn.style.display = "none";
-        fb.style.display = "none";
+        fbBox.style.display = "none";
       } else {
         checkBtn.style.display = "none";
         nextBtn.style.display = "inline-block";
@@ -2148,24 +2202,24 @@
     }
 
     function renderFeedback() {
-      const fb = document.getElementById("feedback");
+      const fbBox = document.getElementById("feedback");
       const mistakes = [];
       state.current.options.forEach((opt, idx) => {
         const isSel = state.selected.has(idx);
         if (!opt.isCorrect && isSel) {
-          mistakes.push(`<li><strong>Лишний выбор (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain)}</li>`);
+          mistakes.push(`<li><strong>Лишний выбор (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain || "")}</li>`);
         } else if (opt.isCorrect && !isSel) {
-          mistakes.push(`<li><strong>Пропущено (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain)}</li>`);
+          mistakes.push(`<li><strong>Пропущено (${escHtml(opt.label)}):</strong> ${escHtml(opt.explain || "")}</li>`);
         }
       });
 
-      fb.style.display = "block";
+      fbBox.style.display = "block";
       if (mistakes.length === 0) {
-        fb.className = "feedback perfect";
-        fb.innerHTML = "<h3>Идеально! +1 балл (полное совпадение)</h3>Все варианты выбраны правильно. Под каждым пунктом выше можешь глянуть подробный разбор.";
+        fbBox.className = "feedback perfect";
+        fbBox.innerHTML = "<h3>Идеально! +1 балл (полное совпадение)</h3>Все варианты выбраны правильно. Под каждым пунктом выше можешь глянуть подробный разбор.";
       } else {
-        fb.className = "feedback errors";
-        fb.innerHTML = `<h3>Есть ошибки (${mistakes.length})</h3><div>В ЕГЭ балл дается только за полное совпадение. Подробный разбор:</div><ul class="mistake-list">${mistakes.join("")}</ul>`;
+        fbBox.className = "feedback errors";
+        fbBox.innerHTML = `<h3>Есть ошибки (${mistakes.length})</h3><div>В ЕГЭ балл дается только за полное совпадение. Подробный разбор:</div><ul class="mistake-list">${mistakes.join("")}</ul>`;
       }
     }
 
