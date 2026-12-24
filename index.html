@@ -1045,5 +1045,67 @@
     saveStats();
     generateQuestion();
   </script>
+  // ---------- АВТООБНОВЛЕНИЕ ИЗ tasks.json КАЖДЫЕ 10 МИНУТ ----------
+const REFRESH_MINUTES = 10;
+let externalTasks = [];
+let nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+
+async function loadExternalTasks() {
+  try {
+    const res = await fetch(`./tasks.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error("tasks.json не найден");
+    const data = await res.json();
+    if (Array.isArray(data.tasks) && data.tasks.length > 0) {
+      externalTasks = data.tasks;
+      console.log("Обновлено заданий из tasks.json:", externalTasks.length);
+    }
+  } catch (err) {
+    console.warn("Работаем от встроенной базы:", err.message);
+  } finally {
+    nextRefreshAt = Date.now() + REFRESH_MINUTES * 60 * 1000;
+  }
+}
+
+// Перехватываем generateQuestion, чтобы подмешивать задания из tasks.json
+const _origGenerateQuestion = generateQuestion;
+generateQuestion = function () {
+  const pool = externalTasks.filter(t => state.cat === "all" || t.category === state.cat);
+  if (pool.length > 0 && Math.random() < 0.5) {
+    const chosen = shuffle(pool)[0];
+    state.current = {
+      task: chosen.task || "Внешнее задание",
+      topic: chosen.source ? `Источник: ${chosen.source}` : "Свежее задание",
+      question: chosen.question,
+      sentence: chosen.sentence || null,
+      options: shuffle(chosen.options),
+      key: "ext_" + (chosen.id || chosen.question.slice(0, 30))
+    };
+    state.selected = new Set();
+    state.checked = false;
+    renderQuestion();
+    return;
+  }
+  _origGenerateQuestion();
+};
+
+// Небольшой таймер в шапке
+const timerPill = document.createElement("div");
+timerPill.className = "stat-pill";
+timerPill.id = "refreshTimer";
+timerPill.textContent = "Обновление: 10:00";
+document.querySelector(".stats").appendChild(timerPill);
+
+setInterval(() => {
+  const left = Math.max(0, Math.floor((nextRefreshAt - Date.now()) / 1000));
+  const m = String(Math.floor(left / 60)).padStart(2, "0");
+  const s = String(left % 60).padStart(2, "0");
+  timerPill.innerHTML = `Обновление: <strong>${m}:${s}</strong>`;
+  if (left === 0) {
+    loadExternalTasks();
+  }
+}, 1000);
+
+// Первый запуск при открытии страницы
+loadExternalTasks();
 </body>
 </html>
