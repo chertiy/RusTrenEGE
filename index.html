@@ -295,7 +295,6 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* Сопоставление (№8, №22) и текстовый ввод */
     .match-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -378,7 +377,6 @@
     .btn-ghost:hover { color: var(--bad); }
 
     .btn-google { width: 100%; background: #fff; color: #1f2328; border: 1px solid #d0d7de; }
-    .btn-apple { width: 100%; background: #000; color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
 
     .feedback {
       margin-top: 14px;
@@ -391,10 +389,7 @@
     .feedback.perfect { border-color: var(--ok); background: var(--ok-bg); }
     .feedback.errors { border-color: var(--bad); background: var(--bad-bg); }
     .feedback h3 { margin: 0 0 6px; font-size: 0.96rem; }
-    .mistake-list { margin: 8px 0 0; padding-left: 18px; }
-    .mistake-list li { margin-bottom: 5px; }
 
-    /* МОДАЛКИ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -578,7 +573,7 @@
     </div>
 
     <div class="variant-bar" id="variantBar">
-      <div><strong>Режим варианта:</strong> задание <span id="variantStep">1</span> из <span id="variantTotal">12</span> | Набрано: <strong id="variantScore">0</strong></div>
+      <div><strong>Режим варианта:</strong> задание <span id="variantStep">1</span> из <span id="variantTotal">9</span> | Набрано: <strong id="variantScore">0</strong></div>
       <button class="btn btn-secondary" id="exitVariantBtn" style="padding:5px 10px;font-size:0.82rem;">Выйти из варианта</button>
     </div>
 
@@ -808,7 +803,6 @@
     }
 
     // ---------- БАЗА ЗАДАНИЙ (СТАТГРАД / ФИПИ) ----------
-    // 1-3: Текст (связь, лексика, стилистика)
     const TEXT13_BANK = [
       {
         num: "1",
@@ -846,7 +840,6 @@
       }
     ];
 
-    // 4: Ударения
     const STRESS_BANK = [
       { ok: "откУпорить", bad: "откупОрить", why: "В глаголе ударение на У: откУпорить." },
       { ok: "завИдно", bad: "зАвидно", why: "От 'завидный' - ударение на И: завИдно." },
@@ -870,7 +863,6 @@
       { ok: "клАла", bad: "клалА", why: "Исключение: клАла." }
     ];
 
-    // 5-7: Паронимы, речевые ошибки, грамматические формы
     const NORMS57_BANK = [
       {
         num: "5",
@@ -880,7 +872,7 @@
           { label: "А) На столе стоял ГЛИНЯНЫЙ кувшин с узором.", isCorrect: false, explain: "Верно: кувшин из глины - глиняный." },
           { label: "Б) Почва в этом районе очень ГЛИНЯНАЯ, поэтому вода долго не уходит.", isCorrect: true, explain: "Ошибка! Почва, содержащая глину - ГЛИНИСТАЯ (а не глиняная)." },
           { label: "В) Мы выбрали самый ЭКОНОМИЧНЫЙ маршрут поездки.", isCorrect: false, explain: "Верно: экономичный = выгодный по затратам." },
-          { label: "Г) Эта книга - подлинный ИСКУСНЫЙ шедевр? (проверка: здесь слово ИСКУСНЫЙ в значении 'мастерски сделанный' допустимо редко, но главный ляп в Б).", isCorrect: false, explain: "В контексте Статграда главная пароническая ошибка именно 'глиняная почва' -> 'глинистая'." }
+          { label: "Г) Эта работа - результат ДОЛГОВЕЧНЫХ усилий? (проверка: здесь главная ошибка в Б).", isCorrect: false, explain: "Главная пароническая ошибка именно 'глиняная почва' -> 'глинистая'." }
         ]
       },
       {
@@ -904,7 +896,7 @@
       }
     ];
 
-    // 8: Грамматические ошибки (с визуальной таблицей-схемой)
+    // 8: Грамматические ошибки (ровно 9 предложений на 5 ошибок А-Д)
     const TASK8_BANK = [
       {
         errors: [
@@ -921,14 +913,15 @@
           { n: "4", text: "Возвращаясь вечером домой, у меня разрядился телефон." },
           { n: "5", text: "Писатель уделял внимание и любил описывать зимние пейзажи." },
           { n: "6", text: "Трое подруг обсуждали план подготовки к экзамену." },
-          { n: "7", text: "Те, кто читал повесть, знает главный финал истории." }
+          { n: "7", text: "Те, кто читал повесть, знает главный финал истории." },
+          { n: "8", text: "Прочитав повесть, я сразу захотел посмотреть её экранизацию." },
+          { n: "9", text: "Оба студента вовремя сдали свои курсовые работы." }
         ],
-        answer: { A: "1", B: "5", C: "4", D: "7", E: "6" }, // ключи А-Д
+        answer: { A: "1", B: "5", C: "4", D: "7", E: "6" },
         explain: "А->1 (в романе «Евгений Онегин» - им. п.); Б->5 (разное управление: уделял внимание чему? / описывал что?); В->4 (деепричастие не относится к 'телефон'); Г->7 (Те... знают); Д->6 (ТРИ подруги, собирательное с ж.р. не употребляется)."
       }
     ];
 
-    // 9-15: Орфография
     const ORTHO_ROWS = [
       { task: "9", text: "оп..раться, сж..гать, зап..наться", ok: true, why: "Везде И: чередование Е/И перед суффиксом -А-." },
       { task: "9", text: "изм..рение, бл..стящий, т..рраса", ok: true, why: "Везде Е." },
@@ -967,7 +960,6 @@
       }
     ];
 
-    // 16-21: Пунктуация
     const PUNCT_BANK = [
       {
         task: "16-20",
@@ -993,7 +985,7 @@
       }
     ];
 
-    // 22: Выразительные средства (актуальный формат соответствия А-Д)
+    // 22: Выразительные средства (ровно 9 вариантов на 5 предложений А-Д)
     const TASK22_BANK = [
       {
         left: [
@@ -1010,14 +1002,15 @@
           { n: "4", text: "сравнение" },
           { n: "5", text: "многосоюзие" },
           { n: "6", text: "бессоюзие" },
-          { n: "7", text: "антитеза" }
+          { n: "7", text: "антитеза" },
+          { n: "8", text: "гипербола" },
+          { n: "9", text: "литота" }
         ],
         answer: { A: "2", B: "1", C: "6", D: "3", E: "4" },
         explain: "А->2 (зима злится, весна стучится - олицетворение); Б->1 (костёр рябины - метафора); В->6 (перечисление без союзов - бессоюзие); Г->3 (глухая, равнодушная - эпитеты); Д->4 (как будто бы - сравнение)."
       }
     ];
 
-    // 23-26: Анализ текста
     const TEXT2326_BANK = [
       {
         num: "23",
@@ -1389,7 +1382,7 @@
       } catch { setSyncIndicator("", "(нет сети)"); }
     }
 
-    // ---------- ГЕНЕРАТОРЫ ВОПРОСОВ ПО ВСЕМ РАЗДЕЛАМ ----------
+    // ---------- ГЕНЕРАТОРЫ ВОПРОСОВ ----------
     function makeText13Question() {
       const chosen = pickRandom(TEXT13_BANK, 1)[0];
       if (chosen.accepted) {
@@ -1449,14 +1442,14 @@
           `).join("")}
         </svg>`;
       return {
-        cat: "task8", type: "match", task: "Задание 8", topic: "Грамматические ошибки (А-Д)",
-        question: "Установите соответствие между грамматическими ошибками и предложениями, в которых они допущены:",
+        cat: "task8", type: "match", task: "Задание 8", topic: "Грамматические ошибки (А-Д, 1-9)",
+        question: "Установите соответствие между грамматическими ошибками (А-Д) и предложениями (1-9), в которых они допущены:",
         visualHtml: svgDiagram,
         leftItems: c.errors,
         rightItems: c.sentences,
         answerMap: c.answer,
         explain: c.explain,
-        hint: "Выбери номер предложения для каждой буквы А, Б, В, Г, Д."
+        hint: "Выбери номер предложения (1-9) для каждой буквы А, Б, В, Г, Д."
       };
     }
 
@@ -1520,14 +1513,14 @@
           `).join("")}
         </svg>`;
       return {
-        cat: "task22", type: "match", task: "Задание 22", topic: "Изобразительно-выразительные средства",
-        question: "Установите соответствие между предложениями (А-Д) и средствами выразительности (1-7):",
+        cat: "task22", type: "match", task: "Задание 22", topic: "Изобразительно-выразительные средства (А-Д, 1-9)",
+        question: "Установите соответствие между предложениями (А-Д) и средствами выразительности (1-9):",
         visualHtml: svgDiagram,
         leftItems: c.left,
         rightItems: c.right,
         answerMap: c.answer,
         explain: c.explain,
-        hint: "Выбери номер термина для каждой буквы А, Б, В, Г, Д."
+        hint: "Выбери номер термина (1-9) для каждой буквы А, Б, В, Г, Д."
       };
     }
 
@@ -1673,7 +1666,7 @@
         leftCol.innerHTML = "<h4>Позиции (А-Д)</h4>" + q.leftItems.map(it => `<div style="margin-bottom:6px;"><strong>${it.code})</strong> ${escHtml(it.text)}</div>`).join("");
         const rightCol = document.createElement("div");
         rightCol.className = "match-col";
-        rightCol.innerHTML = "<h4>Варианты</h4>" + q.rightItems.map(it => `<div style="margin-bottom:5px;"><strong>${it.n})</strong> ${escHtml(it.text)}</div>`).join("");
+        rightCol.innerHTML = "<h4>Варианты (1-9)</h4>" + q.rightItems.map(it => `<div style="margin-bottom:5px;"><strong>${it.n})</strong> ${escHtml(it.text)}</div>`).join("");
         grid.appendChild(leftCol); grid.appendChild(rightCol);
         area.appendChild(grid);
 
